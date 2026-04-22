@@ -1,0 +1,51 @@
+{
+  "name": "snappinquiz-website",
+  "version": "1.0.0",
+  "description": "SnappinQuiz - Cybersecurity Awareness Training Platform",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "sync:public": "node scripts/sync-static-to-public.mjs",
+    "test:security": "node tests/regression/security-regressions.test.mjs",
+    "test:translations": "node tests/regression/translation-coverage.test.mjs",
+    "test:de-chars": "node tests/regression/german-special-characters-regressions.test.mjs",
+    "test:courses": "node tests/regression/courses-page-regressions.test.mjs",
+    "test:course-details": "node tests/regression/course-detail-pages-regressions.test.mjs",
+    "test:blog": "node tests/regression/blog-page-regressions.test.mjs",
+    "test:blog:details": "node tests/regression/blog-detail-pages-regressions.test.mjs",
+    "test:blog:detail:behavior": "node tests/regression/blog-detail-close-navigation-behavior.test.mjs",
+    "test:blog:behavior": "node tests/regression/blog-page-behavior.test.mjs",
+    "test:landing:blog:behavior": "node tests/regression/landing-blog-section-behavior.test.mjs",
+    "test:landing:courses:behavior": "node tests/regression/landing-courses-section-behavior.test.mjs",
+    "test:quiz-flow:behavior": "node tests/regression/quiz-flow-behavior.test.mjs",
+    "test:app": "node tests/regression/app-page-regressions.test.mjs",
+    "test:pricing": "node tests/regression/pricing-page-regressions.test.mjs",
+    "test:pricing:sync": "node tests/regression/pricing-static-sync-regressions.test.mjs",
+    "test:typography": "node tests/regression/font-size-tokens-regressions.test.mjs",
+    "predev": "node scripts/sync-static-to-public.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/sync-static-to-public.mjs",
+    "build": "next build",
+    "start": "next start",
+    "build:css": "tailwindcss -i ./site/src/css/input.css -o ./dist/output.css --minify",
+    "dev:css": "tailwindcss -i ./site/src/css/input.css -o ./dist/output.css --watch",
+    "serve:static": "node scripts/sync-static-to-public.mjs && serve public"
+  },
+  "keywords": [
+    "cybersecurity",
+    "training",
+    "awareness",
+    "phishing",
+    "security"
+  ],
+  "author": "SnappinQuiz",
+  "license": "MIT",
+  "dependencies": {
+    "next": "^15.1.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "serve": "^14.2.0"
+  }
+}

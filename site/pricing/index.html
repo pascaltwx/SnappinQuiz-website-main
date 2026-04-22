@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../">
+  <meta name="description" content="SnappinQuiz Preise - Einfache, transparente Preise für Einzelpersonen und Unternehmen.">
+  <title>SnappinQuiz - Preise</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <script src="src/js/tailwind-font-size-tokens.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {50:'#faf5ff',100:'#f3e8ff',200:'#e9d5ff',300:'#d8b4fe',400:'#c084fc',500:'#a855f7',600:'#9333ea',700:'#7e22ce',800:'#6b21a8',900:'#581c87'},
+            accent: {50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899'},
+            cyber: {dark:'#0a0a0f',darker:'#050508',purple:'#aa96d2',pink:'#fcd3eb',green:'#00ff88',blue:'#00d4ff'}
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          },
+          fontSize: window.SNAPPINQUIZ_FONT_SIZE_TOKENS,
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #050508;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+    }
+    .light, [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .light .bg-cyber-dark, [data-theme="light"] .bg-cyber-dark { background-color: #ffffff; }
+    .light .bg-cyber-darker, [data-theme="light"] .bg-cyber-darker { background-color: #f9fafb; }
+    .light .bg-white\/5, [data-theme="light"] .bg-white\/5 { background-color: rgba(0,0,0,0.03); }
+    .light .border-white\/10, [data-theme="light"] .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+    .light .text-white, [data-theme="light"] .text-white { color: var(--text-primary); }
+    .light .text-gray-300, [data-theme="light"] .text-gray-300 { color: var(--text-secondary); }
+    .light .text-gray-400, [data-theme="light"] .text-gray-400 { color: var(--text-secondary); }
+    .light .nav-blur, [data-theme="light"] .nav-blur { background-color: rgba(255,255,255,0.9); }
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .scanline {
+      background: linear-gradient(transparent 0%, rgba(168,85,247,0.03) 50%, transparent 100%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-link-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 120px;
+      white-space: nowrap;
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(168, 85, 247, 0.18);
+    }
+    .pricing-plan-featured {
+      position: relative;
+      border-color: rgba(168, 85, 247, 0.72);
+      box-shadow: 0 26px 44px rgba(168, 85, 247, 0.22), 0 0 0 1px rgba(236, 72, 153, 0.18);
+      background:
+        radial-gradient(120% 120% at 0% 0%, rgba(168, 85, 247, 0.22), rgba(168, 85, 247, 0) 58%),
+        radial-gradient(120% 120% at 100% 100%, rgba(236, 72, 153, 0.18), rgba(236, 72, 153, 0) 62%),
+        linear-gradient(145deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.11));
+    }
+    .pricing-plan-featured::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border: 1px solid rgba(236, 72, 153, 0.58);
+      border-radius: 1rem;
+      pointer-events: none;
+    }
+    .pricing-plan-corner-badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 72, 153, 0.48);
+      background: rgba(168, 85, 247, 0.2);
+      color: #f5d0fe;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      max-width: calc(100% - 1.5rem);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 768px) {
+      .pricing-plan-featured {
+        transform: translateY(-4px);
+      }
+    }
+    .pricing-compare-table th,
+    .pricing-compare-table td {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pricing-compare-table {
+      table-layout: fixed;
+    }
+    .pricing-compare-table thead th:first-child,
+    .pricing-compare-table tbody th[scope="row"] {
+      width: 52%;
+    }
+    .pricing-compare-table th {
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+    }
+    .pricing-compare-table td {
+      text-align: center;
+    }
+    .pricing-compare-table th[scope="row"] {
+      color: #d1d5db;
+      text-align: left;
+      font-weight: 400;
+    }
+    .pricing-feature-detail {
+      position: relative;
+      width: 100%;
+    }
+    .pricing-feature-toggle {
+      width: fit-content;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 2.5rem;
+      padding: 0.2rem 0;
+      gap: 0.35rem;
+      cursor: pointer;
+      list-style: none;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .pricing-feature-toggle:focus-visible {
+      outline: 2px solid rgba(168, 85, 247, 0.9);
+      outline-offset: 2px;
+      border-radius: 0.5rem;
+    }
+    .pricing-feature-toggle::-webkit-details-marker {
+      display: none;
+    }
+    .pricing-feature-chevron {
+      display: inline-flex;
+      min-width: 1rem;
+      justify-content: center;
+      color: #c084fc;
+      transition: transform 0.2s ease;
+    }
+    .pricing-feature-detail[open] .pricing-feature-chevron {
+      transform: rotate(180deg);
+    }
+    .pricing-feature-description {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% - 0.1rem);
+      z-index: 10;
+      width: min(34rem, calc(100vw - 6rem));
+      max-height: 5.5rem;
+      overflow: auto;
+      margin-top: 0;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      border-radius: 0.5rem;
+      background: rgba(10, 10, 15, 0.96);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #9ca3af;
+    }
+    .pricing-feature-detail[open] .pricing-feature-description {
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .pricing-feature-description {
+        left: auto;
+        right: 0;
+        width: min(22rem, calc(100vw - 3rem));
+      }
+    }
+    .pricing-compare-table tbody tr:last-child td,
+    .pricing-compare-table tbody tr:last-child th {
+      border-bottom: 0;
+    }
+    .light .pricing-compare-table th,
+    [data-theme="light"] .pricing-compare-table th {
+      color: #111827;
+    }
+    .light .pricing-compare-table th[scope="row"],
+    [data-theme="light"] .pricing-compare-table th[scope="row"] {
+      color: #374151;
+    }
+    .light .pricing-feature-description,
+    [data-theme="light"] .pricing-feature-description {
+      color: #4b5563;
+      border-color: rgba(168, 85, 247, 0.35);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 8px 18px rgba(17, 24, 39, 0.12);
+    }
+    .light .pricing-compare-table th,
+    .light .pricing-compare-table td,
+    [data-theme="light"] .pricing-compare-table th,
+    [data-theme="light"] .pricing-compare-table td {
+      border-bottom-color: rgba(17, 24, 39, 0.1);
+    }
+  </style>
+  <link rel="stylesheet" href="src/css/spacing.css">
+  <link rel="stylesheet" href="src/css/content-library.css">
+</head>
+
+<body class="bg-cyber-dark text-white font-sans antialiased">
+  <div class="fixed inset-0 scanline z-50 pointer-events-none"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 nav-blur bg-cyber-dark/80 border-b border-primary-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
+            <span class="font-pixel text-xs text-white">SQ</span>
+          </div>
+          <span class="font-pixel text-xs sm:text-sm text-white group-hover:text-primary-400 transition-colors">SnappinQuiz</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="courses/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.courses">Kurse</a>
+          <a href="business/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.business">Business</a>
+          <a href="pricing/" class="nav-link-fixed text-primary-400 hover:text-primary-300 transition-colors text-sm font-medium" data-i18n="nav.prices">Preise</a>
+          <a href="app/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.app">SnappinQuiz App</a>
+          <a href="blog/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.blog">Blog</a>
+        </div>
+
+        <!-- @component:profile-menu -->
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-300 hover:text-white" aria-label="Open mobile menu" aria-controls="mobile-menu" aria-expanded="false">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-primary-500/20" style="background-color: var(--bg-secondary);">
+      <div class="px-4 py-4 space-y-3">
+        <a href="courses/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.courses">Kurse</a>
+        <a href="business/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.business">Business</a>
+        <a href="pricing/" class="block text-primary-400 py-2" data-i18n="nav.prices">Preise</a>
+        <a href="app/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.app">SnappinQuiz App</a>
+        <a href="blog/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.blog">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="relative min-h-screen min-h-[100dvh] pt-32 pb-20">
+    <div class="absolute inset-0 bg-grid opacity-40"></div>
+    <div class="absolute top-24 -left-32 w-96 h-96 bg-primary-500/15 rounded-full blur-3xl"></div>
+    <div class="absolute top-12 -right-24 w-80 h-80 bg-accent-500/15 rounded-full blur-3xl"></div>
+
+    <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <header class="text-center max-w-3xl mx-auto">
+        <span class="font-pixel text-sm text-primary-400 mb-4 block space-overline">PREISE</span>
+        <h1 class="text-4xl sm:text-5xl font-bold text-white mb-4 space-title">Einfache, transparente Preise</h1>
+        <p class="text-lg text-gray-300">Wählen Sie den Plan, der zu Ihnen passt. Keine versteckten Kosten.</p>
+      </header>
+
+      <div class="grid items-stretch gap-6 md:grid-cols-3">
+        <article class="content-library-filter-shell rounded-2xl px-6 py-8 h-full flex flex-col gap-6 card-hover">
+          <header class="space-y-2">
+            <span class="font-pixel text-caption text-primary-300 block">Level 1</span>
+            <h2 class="font-pixel text-base text-white leading-relaxed">Kostenlos</h2>
+            <p class="text-sm text-gray-300">Perfekt für Einzelpersonen</p>
+            <p class="text-4xl font-bold text-white">0€ <span class="text-base font-medium text-gray-300">für immer</span></p>
+          </header>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-3 text-sm text-gray-200"><span class="inline-flex h-4 w-4 items-center justify-center text-primary-300 leading-none" aria-hidden="true">&bull;</span><span>Alle Grundkurse</span></li>
+            <li class="flex items-center gap-3 text-sm text-gray-200"><span class="inline-flex h-4 w-4 items-center justify-center text-primary-300 leading-none" aria-hidden="true">&bull;</span><span>Unbegrenzte Quizze</span></li>
+          </ul>
+          <a href="profile-mockup/signup/" class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-gray-100 transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 mt-auto" data-i18n="pricing.select">Auswählen</a>
+        </article>
+
+        <article class="content-library-filter-shell rounded-2xl px-6 py-8 h-full flex flex-col gap-6 pricing-plan-featured card-hover" aria-label="Bestes Angebot">
+          <span class="pricing-plan-corner-badge font-pixel">Top</span>
+          <header class="space-y-2">
+            <span class="font-pixel text-caption text-primary-300 block">Level 2</span>
+            <h2 class="font-pixel text-base text-white leading-relaxed">Pro</h2>
+            <p class="text-sm text-gray-300">Für ambitionierte Lerner</p>
+            <p class="text-4xl font-bold text-white">9€ <span class="text-base font-medium text-gray-300">/Monat</span></p>
+          </header>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-3 text-sm text-gray-200"><span class="inline-flex h-4 w-4 items-center justify-center text-primary-300 leading-none" aria-hidden="true">&bull;</span><span>Alle Grundkurse</span></li>
+            <li class="flex items-center gap-3 text-sm text-gray-200"><span class="inline-flex h-4 w-4 items-center justify-center text-primary-300 leading-none" aria-hidden="true">&bull;</span><span>Unbegrenzte Quizze</span></li>
+            <li class="flex items-center gap-3 text-sm text-gray-200"><span class="inline-flex h-4 w-4 items-center justify-center text-primary-300 leading-none" aria-hidden="true">&bull;</span><span>Fortgeschrittene Kurse</span></li>
+            <li class="flex items-center gap-3 text-sm text-gray-200"><span class="inline-flex h-4 w-4 items-center justify-center text-primary-300 leading-none" aria-hidden="true">&bull;</span><span>Priority Support</span></li>
+          </ul>
+          <a href="profile-mockup/signup/" class="content-library-cta-btn w-full text-center mt-auto" data-i18n="pricing.select">Auswählen</a>
+        </article>
+
+        <article class="content-library-filter-shell rounded-2xl px-6 py-8 h-full flex flex-col gap-6 card-hover">
+          <header class="space-y-2">
+            <span class="font-pixel text-caption text-primary-300 block">Boss Level</span>
+            <h2 class="font-pixel text-base text-white leading-relaxed">Business</h2>
+            <p class="text-sm text-gray-300">Für Teams und Unternehmen</p>
+            <p class="text-4xl font-bold text-white">Individuell <span class="text-base font-medium text-gray-300">auf Anfrage</span></p>
+          </header>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-3 text-sm text-gray-200"><span class="inline-flex h-4 w-4 items-center justify-center text-primary-300 leading-none" aria-hidden="true">&bull;</span><span>Team Analytics</span></li>
+            <li class="flex items-center gap-3 text-sm text-gray-200"><span class="inline-flex h-4 w-4 items-center justify-center text-primary-300 leading-none" aria-hidden="true">&bull;</span><span>Custom Branding</span></li>
+            <li class="flex items-center gap-3 text-sm text-gray-200"><span class="inline-flex h-4 w-4 items-center justify-center text-primary-300 leading-none" aria-hidden="true">&bull;</span><span>API Zugang</span></li>
+          </ul>
+          <a href="business/" class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-gray-100 transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 mt-auto" data-i18n="pricing.contact">Kontaktieren</a>
+        </article>
+      </div>
+      <section class="space-y-5 pt-4" aria-labelledby="pricing-compare-title">
+        <header class="text-center max-w-3xl mx-auto space-y-2">
+          <p class="font-pixel text-caption text-primary-300 block">
+            <span data-locale-only="de">FUNKTIONSVERGLEICH</span>
+            <span data-locale-only="en">FEATURE COMPARISON</span>
+          </p>
+          <h2 id="pricing-compare-title" class="text-2xl sm:text-3xl font-bold text-white">
+            <span data-locale-only="de">Angebote vergleichen</span>
+            <span data-locale-only="en">Compare plans</span>
+          </h2>
+          <p class="text-sm sm:text-base text-gray-300">
+            <span data-locale-only="de">Alle Features auf einen Blick, damit Sie schnell die passende Stufe finden.</span>
+            <span data-locale-only="en">All key capabilities side by side so you can choose the right tier quickly.</span>
+          </p>
+        </header>
+        <div class="content-library-filter-shell rounded-2xl p-4 sm:p-6 lg:p-8">
+          <table class="pricing-compare-table w-full text-sm">
+            <caption class="sr-only">
+              <span data-locale-only="de">Vergleich der Preispläne</span>
+              <span data-locale-only="en">Pricing plan comparison</span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" class="font-pixel text-caption text-primary-300"><span data-locale-only="de">Feature</span><span data-locale-only="en">Feature</span></th>
+                <th scope="col" class="font-pixel text-caption text-primary-300"><span data-locale-only="de">Kostenlos</span><span data-locale-only="en">Free</span></th>
+                <th scope="col" class="font-pixel text-caption text-primary-300">Pro</th>
+                <th scope="col" class="font-pixel text-caption text-primary-300">Business</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">Alle Grundkurse</span><span data-locale-only="en">All core courses</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Zugang zu allen Grundlagenmodulen für Security Awareness.</span><span data-locale-only="en">Access to all foundational security awareness modules.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">Unbegrenzte Quizze</span><span data-locale-only="en">Unlimited quizzes</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Beliebig viele Wiederholungen mit direktem Lernfeedback.</span><span data-locale-only="en">Unlimited attempts with immediate learning feedback.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">Fortgeschrittene Kurse</span><span data-locale-only="en">Advanced courses</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Vertiefte Inhalte für reale Angriffs- und Incident-Szenarien.</span><span data-locale-only="en">Deep-dive modules for real attack and incident scenarios.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">Priority Support</span><span data-locale-only="en">Priority support</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Schnelle Hilfe bei inhaltlichen oder technischen Fragen.</span><span data-locale-only="en">Faster assistance for content and platform questions.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">Team Analytics</span><span data-locale-only="en">Team analytics</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Fortschritts- und Risiko-Dashboards auf Team- und Abteilungsebene.</span><span data-locale-only="en">Progress and risk dashboards across teams and departments.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">SCIM Benutzer-Provisioning</span><span data-locale-only="en">SCIM user provisioning</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Automatische Benutzeranlage, Updates und Deaktivierung aus Ihrem IdP.</span><span data-locale-only="en">Automatic user lifecycle management synced from your IdP.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">SSO (SAML/OIDC)</span><span data-locale-only="en">SSO (SAML/OIDC)</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Einmalige Anmeldung mit zentralem Zugriffsschutz und MFA-Richtlinien.</span><span data-locale-only="en">Single sign-on with centralized access and MFA policy controls.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">Lernpfade nach Rollen</span><span data-locale-only="en">Role-based learning paths</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Eigene Trainings für Fachbereiche wie Finance, IT, Vertrieb oder HR.</span><span data-locale-only="en">Tailored tracks for teams such as finance, IT, sales, and HR.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">Audit- und Compliance-Export</span><span data-locale-only="en">Audit and compliance export</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Nachweise zu Teilnahme, Scores und Abschlussstatus für Audits.</span><span data-locale-only="en">Exportable records for participation, scores, and completion status.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><details class="pricing-feature-detail"><summary class="pricing-feature-toggle"><span data-locale-only="de">SLA & dedizierter Customer Success</span><span data-locale-only="en">SLA & dedicated customer success</span><span class="pricing-feature-chevron font-pixel text-micro" aria-hidden="true">V</span></summary><p class="pricing-feature-description"><span data-locale-only="de">Verbindliche Reaktionszeiten und feste Ansprechpartner für Ihr Rollout-Team.</span><span data-locale-only="en">Contractual response times and a dedicated success contact.</span></p></details></th>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-gray-300" aria-label="Nicht enthalten">[ ]</span></td>
+                <td><span class="font-pixel text-caption text-primary-300" aria-label="Enthalten">[x]</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="pt-2" aria-labelledby="pricing-bottom-cta-title">
+        <article class="content-library-filter-shell rounded-2xl p-8 sm:p-10 text-center space-y-5">
+          <span class="font-pixel text-caption text-primary-300 block"><span data-locale-only="de">NÄCHSTER SCHRITT</span><span data-locale-only="en">NEXT STEP</span></span>
+          <h2 id="pricing-bottom-cta-title" class="text-2xl sm:text-3xl font-bold text-white"><span data-locale-only="de">Benötigen Sie ein Angebot für Ihr Team?</span><span data-locale-only="en">Need a tailored offer for your team?</span></h2>
+          <p class="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto"><span data-locale-only="de">Wir beraten Sie zu Rollout, Lizenzen und Compliance-Anforderungen in einem kurzen Erstgespräch.</span><span data-locale-only="en">We can scope rollout, licensing, and compliance requirements in a short intro call.</span></p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="business/" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-6 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"><span data-locale-only="de">Kontakt aufnehmen</span><span data-locale-only="en">Contact sales</span></a>
+            <a href="profile-mockup/signup/" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-gray-100 hover:bg-white/10 active:opacity-80 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"><span data-locale-only="de">Jetzt starten</span><span data-locale-only="en">Start now</span></a>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <!-- @component:footer-standard -->
+
+  <script src="src/js/main.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,57 @@
+name: Deploy To Public GitHub Pages Repo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-public-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout private repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build static assets
+        run: npx --yes tailwindcss@3.4.17 -i ./site/src/css/input.css -o ./dist/output.css --minify
+
+      - name: Validate deploy key secret
+        env:
+          PUBLIC_REPO_DEPLOY_KEY: ${{ secrets.PUBLIC_REPO_DEPLOY_KEY }}
+        run: |
+          if [ -z "${PUBLIC_REPO_DEPLOY_KEY}" ]; then
+            echo "Missing secret PUBLIC_REPO_DEPLOY_KEY"
+            exit 1
+          fi
+
+      - name: Prepare publish directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/sync-static-to-public.mjs
+          [ -d dist ] && cp -R dist public/dist
+          ls -la public
+
+      - name: Deploy to public repo gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.PUBLIC_REPO_DEPLOY_KEY }}
+          external_repository: toowoxx/SnappinQuiz-website-public
+          publish_branch: gh-pages
+          publish_dir: ./public
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: Deploy from private repo @ ${{ github.sha }}

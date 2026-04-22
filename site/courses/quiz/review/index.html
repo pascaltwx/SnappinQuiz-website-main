@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../../../">
+  <meta name="description" content="SnappinQuiz Kursbibliothek - Interaktive Cybersecurity Kurse für Teams und Einzelpersonen.">
+  <title>SnappinQuiz - Quiz abgeschlossen</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <script src="src/js/tailwind-font-size-tokens.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {50:'#faf5ff',100:'#f3e8ff',200:'#e9d5ff',300:'#d8b4fe',400:'#c084fc',500:'#a855f7',600:'#9333ea',700:'#7e22ce',800:'#6b21a8',900:'#581c87'},
+            accent: {50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899'},
+            cyber: {dark:'#0a0a0f',darker:'#050508',purple:'#aa96d2',pink:'#fcd3eb',green:'#00ff88',blue:'#00d4ff'}
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          },
+          fontSize: window.SNAPPINQUIZ_FONT_SIZE_TOKENS,
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #050508;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+    }
+    .light, [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .light .bg-cyber-dark, [data-theme="light"] .bg-cyber-dark { background-color: #ffffff; }
+    .light .bg-cyber-darker, [data-theme="light"] .bg-cyber-darker { background-color: #f9fafb; }
+    .light .bg-white\/5, [data-theme="light"] .bg-white\/5 { background-color: rgba(0,0,0,0.03); }
+    .light .border-white\/10, [data-theme="light"] .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+    .light .text-white, [data-theme="light"] .text-white { color: var(--text-primary); }
+    .light .text-gray-300, [data-theme="light"] .text-gray-300 { color: var(--text-secondary); }
+    .light .text-gray-400, [data-theme="light"] .text-gray-400 { color: var(--text-secondary); }
+    .light .nav-blur, [data-theme="light"] .nav-blur { background-color: rgba(255,255,255,0.9); }
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .scanline {
+      background: linear-gradient(transparent 0%, rgba(168,85,247,0.03) 50%, transparent 100%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding-top: env(safe-area-inset-top, 0px); }
+    .nav-link-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 120px;
+      white-space: nowrap;
+    }
+    .nav-login-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 64px;
+      white-space: nowrap;
+    }
+    .nav-lang-fixed {
+      width: 72px;
+      justify-content: center;
+    }
+    .profile-fancy-panel {
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      background: linear-gradient(150deg, rgba(168, 85, 247, 0.18) 0%, rgba(10, 10, 15, 0.78) 45%, rgba(244, 114, 182, 0.16) 100%);
+      box-shadow: 0 20px 50px rgba(88, 28, 135, 0.22);
+    }
+    .profile-box-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-box-shimmer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(168,85,247,0.4) 25%, rgba(236,72,153,0.4) 50%, rgba(168,85,247,0.4) 75%, transparent 100%);
+      background-size: 200% 100%;
+      animation: shimmer-border 4s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .profile-box-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, transparent 0%, rgba(168,85,247,0.03) 50%, transparent 100%);
+      background-size: 100% 30px;
+      animation: scan-line 6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmer-border {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @keyframes scan-line {
+      0% { background-position: 0 -100%; }
+      100% { background-position: 0 200%; }
+    }
+    @keyframes avatar-ring-pulse {
+      0%, 100% { border-color: rgba(192,132,252,0.6); box-shadow: 0 0 15px rgba(168,85,247,0.25); }
+      50% { border-color: rgba(244,114,182,0.6); box-shadow: 0 0 25px rgba(236,72,153,0.3); }
+    }
+    @keyframes sparkle-pixel {
+      0%, 100% { opacity: 0; }
+      15%, 85% { opacity: 0; }
+      25% { opacity: 1; box-shadow: 5px 0 0 rgba(236,72,153,0.5), 0 5px 0 rgba(168,85,247,0.4), -5px 0 0 rgba(192,132,252,0.3); }
+      50% { opacity: 1; box-shadow: 0 -5px 0 rgba(236,72,153,0.5), 5px 5px 0 rgba(168,85,247,0.4), -5px 5px 0 rgba(192,132,252,0.3); }
+      75% { opacity: 1; box-shadow: -5px 0 0 rgba(236,72,153,0.5), 5px 0 0 rgba(168,85,247,0.4), 0 -5px 0 rgba(192,132,252,0.3); }
+    }
+    @keyframes progress-glow {
+      0%, 100% { box-shadow: 0 0 6px rgba(168,85,247,0.3); }
+      50% { box-shadow: 0 0 14px rgba(168,85,247,0.6); }
+    }
+    .profile-avatar-ring {
+      animation: avatar-ring-pulse 3s ease-in-out infinite;
+    }
+    .profile-sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 0;
+      background: rgba(168,85,247,0.7);
+      box-shadow: 5px 0 0 rgba(236,72,153,0.5), 0 5px 0 rgba(168,85,247,0.4), -5px 0 0 rgba(192,132,252,0.3);
+      animation: sparkle-pixel 3s steps(1) infinite;
+      pointer-events: none;
+      image-rendering: pixelated;
+    }
+    @keyframes levelup-flash {
+      0% { opacity: 0; }
+      30% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .profile-xp-glow {
+      text-shadow: 0 0 8px rgba(168,85,247,0.5);
+    }
+    .profile-progress-glow {
+      animation: progress-glow 2s ease-in-out infinite;
+    }
+    .score-ring-tooltip {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      z-index: 1000;
+      background: #1e1a2e;
+      border: 0.5px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 180px;
+      transform: translate(10px, -50%);
+      color: #fff;
+      font-size: 12px;
+    }
+    .score-ring-tooltip.visible { opacity: 1; }
+    .score-ring-tooltip-bar { height: 2px; border-radius: 99px; margin-bottom: 8px; }
+    .score-ring-tooltip-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+    .score-ring-tooltip-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .score-ring-tooltip-row + .score-ring-tooltip-row { margin-top: 6px; }
+    .score-ring-tooltip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .score-ring-tooltip-label { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); }
+    .score-ring-tooltip-value { font-family: "JetBrains Mono", monospace; }
+    .score-ring-dot-glow { box-shadow: 0 0 0 4px rgba(248,113,113,0.25); border-radius: 50%; }
+  </style>
+  <link rel="stylesheet" href="src/css/spacing.css">
+  <link rel="stylesheet" href="src/css/content-library.css">
+</head>
+
+<body class="bg-cyber-dark text-white font-sans antialiased">
+  <div class="fixed inset-0 scanline z-50 pointer-events-none"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 nav-blur bg-cyber-dark/80 border-b border-primary-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
+            <span class="font-pixel text-xs text-white">SQ</span>
+          </div>
+          <span class="font-pixel text-xs sm:text-sm text-white group-hover:text-primary-400 transition-colors">SnappinQuiz</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="courses/" class="nav-link-fixed text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.courses">Kurse</a>
+          <a href="business/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.business">Business</a>
+          <a href="app/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.app">SnappinQuiz App</a>
+          <a href="blog/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.blog">Blog</a>
+        </div>
+
+                <!-- @component:profile-menu -->
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-300 hover:text-white" aria-label="Open mobile menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-primary-500/20" style="background-color: var(--bg-secondary);">
+      <div class="px-4 py-4 space-y-3">
+        <a href="courses/" class="block text-primary-400 py-2" data-i18n="nav.courses">Kurse</a>
+        <a href="business/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.business">Business</a>
+        <a href="app/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.app">SnappinQuiz App</a>
+        <a href="blog/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.blog">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main data-course-quiz-review-page class="content-library-page">
+    <!-- @component:page-heading-section -->
+
+    <section class="relative space-section-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <article class="profile-fancy-panel rounded-3xl p-6 md:p-8 lg:p-10 space-y-7" data-course-quiz-review-card>
+          <section
+            data-course-quiz-review-gamification-panel
+            class="profile-box-shimmer rounded-2xl border border-primary-400/35 bg-gradient-to-br from-primary-500/20 via-cyber-dark/60 to-accent-500/20 p-5 sm:p-6 space-y-5 shadow-lg shadow-primary-500/10"
+            aria-label=""
+          >
+
+            <div class="flex items-center gap-5">
+              <div class="relative shrink-0">
+                <div class="profile-pulse-dot absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-cyber-green z-10" aria-hidden="true"></div>
+                <div class="absolute inset-0 -m-2 rounded-full bg-primary-500/20 blur-xl" aria-hidden="true"></div>
+                <div data-course-quiz-review-avatar class="profile-avatar-ring relative flex h-20 w-20 items-center justify-center rounded-full border-[3px] border-primary-400/60 bg-gradient-to-br from-primary-400/30 to-accent-400/30">
+                  <span data-course-quiz-review-avatar-initials class="font-pixel text-sm text-white">SQ</span>
+                </div>
+              </div>
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p data-course-quiz-review-profile-label class="text-xs uppercase tracking-wide text-gray-400">Spielerprofil</p>
+                    <p data-course-quiz-review-player-name class="truncate text-lg font-bold font-pixel text-white">SnappinQuiz Player</p>
+                  </div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-primary-400/40 bg-primary-500/20 px-3 py-1.5 text-primary-100">
+                      <span class="font-pixel text-[0.6rem] uppercase tracking-wide" data-course-quiz-review-level-label>Level</span>
+                      <strong data-course-quiz-review-level-value class="font-semibold profile-xp-glow">01</strong>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-primary-400/40 bg-primary-500/20 px-3 py-1.5 text-primary-100">
+                      <span class="font-pixel text-[0.6rem] uppercase tracking-wide">RANG</span>
+                      <strong data-course-quiz-review-rank-value class="font-semibold profile-xp-glow">Rookie</strong>
+                    </span>
+                  </div>
+                </div>
+                <p class="text-xs text-gray-300">
+                  Gesamt-XP:
+                  <strong data-course-quiz-review-xp-total-value class="text-primary-200 profile-xp-glow">0 XP</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-3 text-xs text-gray-300">
+                <span data-course-quiz-review-level-progress-label>0 / 0 XP</span>
+              </div>
+              <div
+                data-course-quiz-review-level-progress-bar
+                class="h-3 overflow-hidden rounded-full bg-white/10 border border-white/10"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div data-course-quiz-review-level-progress-fill class="h-full w-0 rounded-full bg-gradient-to-r from-primary-500 via-accent-500 to-primary-400 transition-all duration-700 motion-reduce:transition-none"></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4 flex items-center gap-5" data-course-quiz-review-status-chip>
+            <div class="relative shrink-0" style="width:120px;height:120px" data-course-quiz-review-score-ring>
+              <svg width="120" height="120" viewBox="0 0 120 120" style="transform:rotate(-90deg)">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#1e1a2e" stroke-width="10"/>
+                <circle data-ring-seg-goal cx="60" cy="60" r="50" fill="none" stroke="rgba(167,139,250,0.28)" stroke-width="10" stroke-linecap="round" class="transition-all duration-150"/>
+                <circle data-ring-seg-remaining cx="60" cy="60" r="50" fill="none" stroke="#2a2740" stroke-width="10" stroke-linecap="round" class="transition-all duration-150"/>
+                <circle data-ring-seg-score cx="60" cy="60" r="50" fill="none" stroke="#f87171" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 314.16" class="transition-all duration-150"/>
+                <circle data-ring-hit-score cx="60" cy="60" r="50" fill="none" stroke="transparent" stroke-width="22" style="cursor:pointer;pointer-events:stroke"/>
+                <circle data-ring-hit-goal cx="60" cy="60" r="50" fill="none" stroke="transparent" stroke-width="22" style="cursor:pointer;pointer-events:stroke"/>
+                <circle data-ring-hit-remaining cx="60" cy="60" r="50" fill="none" stroke="transparent" stroke-width="22" style="cursor:pointer;pointer-events:stroke"/>
+              </svg>
+              <div data-ring-zero-dot class="absolute hidden" style="top:5px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:#f87171"></div>
+              <div data-ring-center class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center transition-opacity duration-150">
+                <p data-ring-center-value class="font-mono text-[26px] leading-none" style="color:#f87171">--%</p>
+                <p data-ring-center-label class="mt-1 text-[10px] uppercase tracking-wider text-gray-500" data-i18n-ring-accuracy>Genauigkeit</p>
+              </div>
+            </div>
+            <div data-ring-tooltip class="score-ring-tooltip" role="tooltip"></div>
+            <div class="min-w-0 flex-1 space-y-2">
+              <p class="text-xs uppercase tracking-wide text-gray-400">
+                <span data-course-quiz-review-status-label>Status</span>
+              </p>
+              <p data-course-quiz-review-status-value class="font-semibold text-lg text-gray-300">--</p>
+              <p class="text-sm text-gray-300">
+                <span data-course-quiz-review-ratio-label>Genauigkeit</span>
+                <span aria-hidden="true">:</span>
+                <strong data-course-quiz-review-ratio-value class="ml-1 text-primary-300">--%</strong>
+              </p>
+              <p data-course-quiz-review-grade class="text-sm text-gray-300">Bewertung: --</p>
+              <p data-course-quiz-review-best-score class="text-sm text-gray-300">Bester Lauf: --%</p>
+              <p data-course-quiz-review-replay-hint class="text-sm text-primary-200">Nächste Challenge freigeschaltet.</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 data-course-quiz-review-overview-title class="text-base font-semibold text-white">Dein Ergebnis im &Uuml;berblick</h3>
+          </div>
+          <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 text-sm" aria-live="polite">
+            <li class="shared-fancy-metric-card rounded-2xl p-4" data-course-quiz-review-summary-item>
+              <p data-course-quiz-review-time-label class="text-xs uppercase tracking-wide text-gray-400">Zeit</p>
+              <p data-course-quiz-review-time-value class="mt-2 font-pixel text-lg text-primary-300">--:--</p>
+              <p data-course-quiz-review-time-subtitle class="mt-1 text-xs text-gray-500">Minuten</p>
+            </li>
+            <li class="shared-fancy-metric-card rounded-2xl p-4" data-course-quiz-review-summary-item>
+              <p data-course-quiz-review-score-label class="text-xs uppercase tracking-wide text-gray-400">Richtig</p>
+              <p data-course-quiz-review-score-value class="mt-2 font-pixel text-lg text-green-400">--</p>
+              <p data-course-quiz-review-score-subtitle class="mt-1 text-xs text-gray-500">von -- Fragen</p>
+            </li>
+            <li class="shared-fancy-metric-card rounded-2xl p-4" data-course-quiz-review-summary-item>
+              <p data-course-quiz-review-wrong-label class="text-xs uppercase tracking-wide text-gray-400">Falsch</p>
+              <p data-course-quiz-review-wrong-value class="mt-2 font-pixel text-lg text-red-400">--</p>
+              <p data-course-quiz-review-wrong-subtitle class="mt-1 text-xs text-gray-500">Fragen</p>
+            </li>
+            <li class="shared-fancy-metric-card rounded-2xl p-4" data-course-quiz-review-summary-item>
+              <p data-course-quiz-review-xp-gain-label class="text-xs uppercase tracking-wide text-gray-400">Verdient</p>
+              <p data-course-quiz-review-xp-gain-value class="mt-2 font-pixel text-lg text-yellow-400">+0</p>
+              <p data-course-quiz-review-xp-gain-subtitle class="mt-1 text-xs text-gray-500">XP</p>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              data-course-quiz-review-retry-link-top
+              href="courses/quiz/play/"
+              class="inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors motion-reduce:transition-none hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"
+            >Quiz wiederholen</a>
+            <a
+              data-course-quiz-review-back-link-top
+              href="courses/"
+              class="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors motion-reduce:transition-none hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"
+            >Zur Kursübersicht</a>
+          </div>
+
+          <section class="rounded-2xl border border-white/10 bg-white/5 p-4 space-y-3" data-course-quiz-review-xp-breakdown>
+            <h3 data-course-quiz-review-xp-breakdown-title class="text-sm font-semibold text-white">Dein XP-Breakdown</h3>
+            <ul data-course-quiz-review-xp-breakdown-list class="space-y-2 text-sm text-gray-300">
+              <li class="text-gray-400">Wird geladen...</li>
+            </ul>
+          </section>
+
+          <section class="rounded-2xl border border-white/10 bg-white/5 p-4 space-y-3" data-course-quiz-review-answer-breakdown>
+            <h3 data-course-quiz-review-answer-breakdown-title class="text-sm font-semibold text-white">Auswertung</h3>
+            <ul data-course-quiz-review-answer-breakdown-list class="space-y-2 text-sm text-gray-300">
+              <li class="text-gray-400">Wird geladen...</li>
+            </ul>
+          </section>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              data-course-quiz-review-retry-link
+              href="courses/quiz/play/"
+              class="inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-5 py-3 text-sm font-semibold text-white transition-colors motion-reduce:transition-none hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"
+            >Quiz wiederholen</a>
+            <a
+              data-course-quiz-review-back-link
+              href="courses/"
+              class="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors motion-reduce:transition-none hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"
+            >Zur Kursübersicht</a>
+          </div>
+          <noscript>
+            <p class="text-sm text-gray-300">Bitte JavaScript aktivieren, um die Auswertung anzuzeigen.</p>
+          </noscript>
+        </article>
+      </div>
+    </section>
+  </main>
+  <!-- @component:footer-standard -->
+
+  <script src="src/js/main.js"></script>
+  <script src="src/js/course-chapters.js"></script>
+</body>
+</html>
+

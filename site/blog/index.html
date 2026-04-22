@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../">
+  <meta name="description" content="SnappinQuiz Blog - Aktuelle Artikel zu Cybersecurity, Phishing, Datenschutz und IT-Sicherheit.">
+  <title>SnappinQuiz - Blog</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <script src="src/js/tailwind-font-size-tokens.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {50:'#faf5ff',100:'#f3e8ff',200:'#e9d5ff',300:'#d8b4fe',400:'#c084fc',500:'#a855f7',600:'#9333ea',700:'#7e22ce',800:'#6b21a8',900:'#581c87'},
+            accent: {50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899'},
+            cyber: {dark:'#0a0a0f',darker:'#050508',purple:'#aa96d2',pink:'#fcd3eb',green:'#00ff88',blue:'#00d4ff'}
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          },
+          fontSize: window.SNAPPINQUIZ_FONT_SIZE_TOKENS,
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #050508;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+    }
+    .light, [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .light .bg-cyber-dark, [data-theme="light"] .bg-cyber-dark { background-color: #ffffff; }
+    .light .bg-cyber-darker, [data-theme="light"] .bg-cyber-darker { background-color: #f9fafb; }
+    .light .bg-white\/5, [data-theme="light"] .bg-white\/5 { background-color: rgba(0,0,0,0.03); }
+    .light .border-white\/10, [data-theme="light"] .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+    .light .text-white, [data-theme="light"] .text-white { color: var(--text-primary); }
+    .light .text-gray-300, [data-theme="light"] .text-gray-300 { color: var(--text-secondary); }
+    .light .text-gray-400, [data-theme="light"] .text-gray-400 { color: var(--text-secondary); }
+    .light .nav-blur, [data-theme="light"] .nav-blur { background-color: rgba(255,255,255,0.9); }
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .scanline {
+      background: linear-gradient(transparent 0%, rgba(168,85,247,0.03) 50%, transparent 100%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(168,85,247,0.2); }
+    .btn-pixel { transition: all 0.2s ease; }
+    .btn-pixel:hover { transform: translate(-2px, -2px); }
+    .btn-pixel:active { transform: translate(0, 0); }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-link-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 120px;
+      white-space: nowrap;
+    }
+    .nav-login-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 64px;
+      white-space: nowrap;
+    }
+    .nav-lang-fixed {
+      width: 72px;
+      justify-content: center;
+    }
+  </style>
+  <link rel="stylesheet" href="src/css/spacing.css">
+  <link rel="stylesheet" href="src/css/content-library.css">
+</head>
+
+<body class="bg-cyber-dark text-white font-sans antialiased">
+  <div class="fixed inset-0 scanline z-50 pointer-events-none"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 nav-blur bg-cyber-dark/80 border-b border-primary-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
+            <span class="font-pixel text-xs text-white">SQ</span>
+          </div>
+          <span class="font-pixel text-xs sm:text-sm text-white group-hover:text-primary-400 transition-colors">SnappinQuiz</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="courses/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.courses">Kurse</a>
+          <a href="business/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.business">Business</a>
+          <a href="app/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.app">SnappinQuiz App</a>
+          <a href="blog/" class="nav-link-fixed text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.blog">Blog</a>
+        </div>
+
+        <!-- @component:profile-menu -->
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-300 hover:text-white" aria-label="Open mobile menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-primary-500/20" style="background-color: var(--bg-secondary);">
+      <div class="px-4 py-4 space-y-3">
+        <a href="courses/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.courses">Kurse</a>
+        <a href="business/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.business">Business</a>
+        <a href="app/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.app">SnappinQuiz App</a>
+        <a href="blog/" class="block text-primary-400 py-2" data-i18n="nav.blog">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="content-library-page">
+    <!-- @component:page-heading-section -->
+
+    <section class="relative content-library-filter-band mb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- @component:tag-bar-blog -->
+      </div>
+    </section>
+
+    <section class="relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="blog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
+          <article id="blog-article-featured" data-blog-category="phishing" class="content-library-card card-hover rounded-2xl overflow-hidden md:col-span-2 lg:col-span-3 content-library-entry-card">
+            <div class="grid md:grid-cols-2">
+              <div data-media-image="blog-phishing-ai-evolution" class="content-library-entry-media aspect-video md:aspect-auto bg-gradient-to-br from-primary-500/30 to-accent-500/30">
+                <div class="absolute top-4 left-4 flex items-center gap-2">
+                  <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">Phishing</span>
+                  <span class="bg-accent-500 text-cyber-dark text-xs font-semibold px-3 py-1 rounded-full">Featured</span>
+                </div>
+              </div>
+              <div class="content-library-entry-content">
+                <div class="content-library-entry-meta text-sm text-gray-400">
+                  <span>01/02/2026</span>
+                  <span aria-hidden="true">|</span>
+                  <span>8 min Lesezeit</span>
+                </div>
+                <h2 class="content-library-entry-title text-xl font-semibold text-white hover:text-primary-400 focus-within:text-primary-400 active:text-primary-400 transition-colors">
+                  <a href="blog/evolution-phishing-ai/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Die Evolution von Phishing: Wie KI die Bedrohungslandschaft verändert</a>
+                </h2>
+                <p class="content-library-entry-description text-sm text-gray-400">
+                  Künstliche Intelligenz macht Phishing-Angriffe raffinierter als je zuvor. Erfahren Sie, wie Sie sich und Ihr Unternehmen schützen können.
+                </p>
+                <div class="content-library-entry-footer">
+                  <a href="blog/evolution-phishing-ai/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                    Artikel lesen
+                    <span aria-hidden="true">-></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-phishing-2026" data-blog-category="phishing" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-phishing-methods" class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/20 to-purple-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">Phishing</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>01/01/2026</span><span aria-hidden="true">|</span><span>5 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 group-focus-within:text-primary-400 group-active:text-primary-400 transition-colors"><a href="blog/phishing-methods-2026/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Die 5 häufigsten Phishing-Methoden 2026</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Cyberkriminelle werden immer raffinierter. Erfahren Sie, welche neuen Tricks sie verwenden.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/phishing-methods-2026/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-deepfake-guide" data-blog-category="ai" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-deepfake-guide" class="content-library-entry-media aspect-video bg-gradient-to-br from-accent-500/20 to-pink-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-accent-500/15 text-accent-300 border border-accent-500/30">KI</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>01/12/2025</span><span aria-hidden="true">|</span><span>8 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-accent-400 group-focus-within:text-accent-400 group-active:text-accent-400 transition-colors"><a href="blog/deepfake-guide/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">KI-generierte Deepfakes erkennen</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Wie Sie sich vor manipulierten Videos und Audio-Fälschungen schützen können.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/deepfake-guide/" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-300 hover:text-accent-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-homeoffice-security" data-blog-category="homeoffice" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-home-office-security" class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyan-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Home-Office</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>01/11/2025</span><span aria-hidden="true">|</span><span>6 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue group-focus-within:text-cyber-blue group-active:text-cyber-blue transition-colors"><a href="blog/secure-home-office/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Sicheres Arbeiten im Home-Office</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">10 essenzielle Tipps für die IT-Sicherheit außerhalb des Büros.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/secure-home-office/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-vec-defense" data-blog-category="phishing" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-phishing-methods" class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/20 to-purple-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">Phishing</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>03/02/2026</span><span aria-hidden="true">|</span><span>7 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 group-focus-within:text-primary-400 group-active:text-primary-400 transition-colors"><a href="blog/vendor-email-compromise-defense/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Vendor Email Compromise: So schuetzen Sie Einkaufs- und Finanzteams</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Warum kompromittierte Lieferantenkonten gefaehrlich sind und wie Freigaben mit klaren Kontrollen abgesichert werden.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/vendor-email-compromise-defense/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-ir-first-hour" data-blog-category="phishing" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-phishing-ai-evolution" class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/20 to-accent-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">Phishing</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>02/18/2026</span><span aria-hidden="true">|</span><span>9 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 group-focus-within:text-primary-400 group-active:text-primary-400 transition-colors"><a href="blog/incident-response-first-hour/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Incident Response: Die ersten 60 Minuten nach einem Phishing-Vorfall</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Ein klarer Ablaufplan fuer Security, IT und Management, um Schaden zu begrenzen und Systeme schnell zu stabilisieren.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/incident-response-first-hour/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-deepfake-voice" data-blog-category="ai" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-deepfake-guide" class="content-library-entry-media aspect-video bg-gradient-to-br from-accent-500/20 to-pink-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-accent-500/15 text-accent-300 border border-accent-500/30">KI</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>02/10/2026</span><span aria-hidden="true">|</span><span>8 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-accent-400 group-focus-within:text-accent-400 group-active:text-accent-400 transition-colors"><a href="blog/deepfake-voice-fraud-defense/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">Deepfake-Voice-Fraud: Schutz vor KI-Stimmen im Zahlungsprozess</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Welche Red Flags bei Voice-Anrufen zaehlen und wie Unternehmen Genehmigungen resilient gegen Audio-Manipulation machen.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/deepfake-voice-fraud-defense/" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-300 hover:text-accent-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-ai-policy" data-blog-category="ai" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-deepfake-guide" class="content-library-entry-media aspect-video bg-gradient-to-br from-accent-500/20 to-pink-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-accent-500/15 text-accent-300 border border-accent-500/30">KI</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>01/28/2026</span><span aria-hidden="true">|</span><span>6 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-accent-400 group-focus-within:text-accent-400 group-active:text-accent-400 transition-colors"><a href="blog/secure-ai-policy-company/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">Sichere KI-Richtlinien im Unternehmen: Von Shadow AI zu Governance</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Wie Teams produktiv mit GenAI arbeiten, ohne Compliance, Datenschutz und Sicherheitsstandards zu gefaehrden.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/secure-ai-policy-company/" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-300 hover:text-accent-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-zero-trust-homeoffice" data-blog-category="homeoffice" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-home-office-security" class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyan-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Home-Office</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>01/20/2026</span><span aria-hidden="true">|</span><span>7 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue group-focus-within:text-cyber-blue group-active:text-cyber-blue transition-colors"><a href="blog/zero-trust-homeoffice-checklist/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Zero-Trust im Home-Office: Die praktische Checkliste fuer Teams</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Konkrete Schritte fuer Identity, Geraetehygiene und sichere Zugriffsprozesse in verteilten Organisationen.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/zero-trust-homeoffice-checklist/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-onboarding-remote" data-blog-category="homeoffice" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-home-office-security" class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyan-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Home-Office</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>01/14/2026</span><span aria-hidden="true">|</span><span>6 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue group-focus-within:text-cyber-blue group-active:text-cyber-blue transition-colors"><a href="blog/secure-onboarding-offboarding-remote/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Remote Onboarding & Offboarding sicher gestalten</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Welche Prozesse Accounts, Berechtigungen und Endgeraete vom ersten bis zum letzten Arbeitstag sauber absichern.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/secure-onboarding-offboarding-remote/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-sme-playbook" data-blog-category="phishing" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-phishing-methods" class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/20 to-purple-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">Phishing</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>01/08/2026</span><span aria-hidden="true">|</span><span>7 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 group-focus-within:text-primary-400 group-active:text-primary-400 transition-colors"><a href="blog/phishing-playbook-sme/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Phishing-Playbook fuer KMU: Schnelle Schutzmassnahmen mit grosser Wirkung</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Ein umsetzbarer 30-Tage-Plan fuer kleine und mittlere Unternehmen mit begrenzten Security-Ressourcen.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/phishing-playbook-sme/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-bec-signals" data-blog-category="phishing" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-phishing-ai-evolution" class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/20 to-accent-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">Phishing</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>12/30/2025</span><span aria-hidden="true">|</span><span>6 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 group-focus-within:text-primary-400 group-active:text-primary-400 transition-colors"><a href="blog/business-email-compromise-signals/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Business Email Compromise: 9 Warnsignale vor finanziellen Schaeden</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Wie Finance- und Assistenzteams typische Muster in Sprache, Timing und Zahlungswegen frueh erkennen.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/business-email-compromise-signals/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-ai-data-leak" data-blog-category="ai" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-deepfake-guide" class="content-library-entry-media aspect-video bg-gradient-to-br from-accent-500/20 to-pink-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-accent-500/15 text-accent-300 border border-accent-500/30">KI</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>12/22/2025</span><span aria-hidden="true">|</span><span>7 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-accent-400 group-focus-within:text-accent-400 group-active:text-accent-400 transition-colors"><a href="blog/ai-chatbot-data-leak-risks/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">AI-Chatbots im Unternehmen: Risiken fuer Datenabfluss reduzieren</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Welche Prompt- und Zugriffskontrollen verhindern, dass vertrauliche Daten in externe Modelle gelangen.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/ai-chatbot-data-leak-risks/" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-300 hover:text-accent-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-prompt-injection" data-blog-category="ai" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-deepfake-guide" class="content-library-entry-media aspect-video bg-gradient-to-br from-accent-500/20 to-pink-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-accent-500/15 text-accent-300 border border-accent-500/30">KI</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>12/15/2025</span><span aria-hidden="true">|</span><span>8 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-accent-400 group-focus-within:text-accent-400 group-active:text-accent-400 transition-colors"><a href="blog/prompt-injection-enterprise-defense/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">Prompt Injection in Enterprise-Workflows sicher abwehren</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Architekturprinzipien fuer sichere Tool-Integrationen, Kontextgrenzen und Freigabestufen in LLM-basierten Prozessen.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/prompt-injection-enterprise-defense/" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-300 hover:text-accent-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-device-hardening" data-blog-category="homeoffice" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-home-office-security" class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyan-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Home-Office</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>12/08/2025</span><span aria-hidden="true">|</span><span>6 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue group-focus-within:text-cyber-blue group-active:text-cyber-blue transition-colors"><a href="blog/remote-device-hardening-baseline/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Remote Device Hardening: Baseline fuer sichere Endgeraete</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Ein praxiserprobter Mindeststandard fuer Updates, Verschluesselung, EDR und lokale Adminrechte.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/remote-device-hardening-baseline/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-sse-guide" data-blog-category="homeoffice" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-home-office-security" class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyan-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Home-Office</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>11/29/2025</span><span aria-hidden="true">|</span><span>7 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue group-focus-within:text-cyber-blue group-active:text-cyber-blue transition-colors"><a href="blog/secure-vpn-alternatives-sse/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">VPN-Alternativen mit SSE: Sicherer Zugriff fuer hybride Teams</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Wann klassische VPN-Modelle nicht mehr ausreichen und wie Zero-Trust-Network-Access sauber eingefuehrt wird.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/secure-vpn-alternatives-sse/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-passwordless" data-blog-category="phishing" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-phishing-methods" class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/20 to-purple-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">Phishing</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>11/20/2025</span><span aria-hidden="true">|</span><span>8 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 group-focus-within:text-primary-400 group-active:text-primary-400 transition-colors"><a href="blog/passwordless-rollout-guide/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Passwordless Rollout: So reduzieren Sie Phishing-Angriffsflaechen</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Technische und organisatorische Schritte fuer die schrittweise Einfuehrung von Passkeys im Unternehmenskontext.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/passwordless-rollout-guide/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="blog-article-shadow-it" data-blog-category="homeoffice" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="blog-home-office-security" class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/20 to-cyan-500/20">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Home-Office</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>11/12/2025</span><span aria-hidden="true">|</span><span>6 min Lesezeit</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue group-focus-within:text-cyber-blue group-active:text-cyber-blue transition-colors"><a href="blog/shadow-it-risk-checklist/" class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Shadow IT im Home-Office: Risiko-Checkliste fuer Teamleitungen</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Wie Fachbereiche neue Tools kontrolliert einführen koennen, ohne Sicherheit, Datenschutz und Supportfaehigkeit zu verlieren.</p>
+              <div class="content-library-entry-footer">
+                <a href="blog/shadow-it-risk-checklist/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">
+                  Artikel lesen
+                  <span aria-hidden="true">-></span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div data-blog-empty-state hidden class="content-library-card content-library-empty-state rounded-2xl p-8 text-center text-base font-medium text-gray-300" role="status" aria-live="polite"></div>
+        <p data-blog-load-status-sr class="mt-4 text-sm text-gray-400 text-center" role="status" aria-live="polite"></p>
+        <div data-blog-load-sentinel class="h-px w-full" aria-hidden="true"></div>
+        <div class="text-center mt-8">
+          <button type="button" data-blog-load-more class="content-library-filter-pill px-6 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Weitere Artikel laden</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative content-library-surface-section content-library-surface-section-seamless space-section-lg py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="content-library-filter-shell rounded-2xl p-8 md:p-10">
+          <span class="font-pixel text-sm text-primary-400 mb-4 block space-overline">NEWSLETTER</span>
+          <h2 class="text-3xl font-bold text-white mb-4 space-title">Bleiben Sie informiert</h2>
+          <p class="text-gray-400 mb-8 space-lead">Erhalten Sie die neuesten Artikel und Tipps direkt in Ihr Postfach.</p>
+          <form data-newsletter-form action="/api/newsletter" method="post" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <label for="newsletter-email" class="sr-only">E-Mail-Adresse</label>
+            <input id="newsletter-email" name="email" type="email" required autocomplete="email" aria-describedby="newsletter-status" placeholder="Ihre E-Mail-Adresse" class="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:border-primary-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+            <button type="submit" data-newsletter-submit class="bg-gradient-to-r from-primary-500 to-accent-500 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Abonnieren</button>
+          </form>
+          <p id="newsletter-status" data-newsletter-status class="mt-4 text-sm text-gray-400 min-h-5" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- @component:footer-standard -->
+
+  <script src="src/js/main.js"></script>
+</body>
+</html>
+
+

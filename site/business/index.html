@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../">
+  <meta name="description" content="SnappinQuiz Business - Security Awareness Programme für Unternehmen.">
+  <title>SnappinQuiz - Business</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <script src="src/js/tailwind-font-size-tokens.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {50:'#faf5ff',100:'#f3e8ff',200:'#e9d5ff',300:'#d8b4fe',400:'#c084fc',500:'#a855f7',600:'#9333ea',700:'#7e22ce',800:'#6b21a8',900:'#581c87'},
+            accent: {50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899'},
+            cyber: {dark:'#0a0a0f',darker:'#050508',purple:'#aa96d2',pink:'#fcd3eb',green:'#00ff88',blue:'#00d4ff'}
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          },
+          fontSize: window.SNAPPINQUIZ_FONT_SIZE_TOKENS,
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #050508;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+    }
+    .light, [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .light .bg-cyber-dark, [data-theme="light"] .bg-cyber-dark { background-color: #ffffff; }
+    .light .bg-cyber-darker, [data-theme="light"] .bg-cyber-darker { background-color: #f9fafb; }
+    .light .bg-white\/5, [data-theme="light"] .bg-white\/5 { background-color: rgba(0,0,0,0.03); }
+    .light .border-white\/10, [data-theme="light"] .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+    .light .text-white, [data-theme="light"] .text-white { color: var(--text-primary); }
+    .light .text-gray-300, [data-theme="light"] .text-gray-300 { color: var(--text-secondary); }
+    .light .text-gray-400, [data-theme="light"] .text-gray-400 { color: var(--text-secondary); }
+    .light .nav-blur, [data-theme="light"] .nav-blur { background-color: rgba(255,255,255,0.9); }
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .scanline {
+      background: linear-gradient(transparent 0%, rgba(168,85,247,0.03) 50%, transparent 100%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(168,85,247,0.18); }
+    .btn-pixel { transition: all 0.2s ease; }
+    .btn-pixel:hover { transform: translate(-2px, -2px); }
+    .btn-pixel:active { transform: translate(0, 0); }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-link-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 120px;
+      white-space: nowrap;
+    }
+    .nav-login-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 64px;
+      white-space: nowrap;
+    }
+    .nav-lang-fixed {
+      width: 72px;
+      justify-content: center;
+    }
+    .business-hero-form-shell {
+      box-shadow: 0 12px 28px rgba(5, 5, 8, 0.24);
+    }
+    .light .business-hero-form-shell,
+    [data-theme="light"] .business-hero-form-shell {
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.08);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-hover,
+      .card-hover:hover {
+        transition: none;
+        transform: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="src/css/spacing.css">
+  <link rel="stylesheet" href="src/css/content-library.css">
+</head>
+
+<body class="bg-cyber-dark text-white font-sans antialiased">
+  <div class="fixed inset-0 scanline z-50 pointer-events-none"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 nav-blur bg-cyber-dark/80 border-b border-primary-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
+            <span class="font-pixel text-xs text-white">SQ</span>
+          </div>
+          <span class="font-pixel text-xs sm:text-sm text-white group-hover:text-primary-400 transition-colors">SnappinQuiz</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="courses/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.courses">Kurse</a>
+          <a href="business/" class="nav-link-fixed text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.business">Business</a>
+          <a href="pricing/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.prices">Preise</a>
+          <a href="app/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.app">SnappinQuiz App</a>
+          <a href="blog/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.blog">Blog</a>
+        </div>
+
+                <!-- @component:profile-menu -->
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-300 hover:text-white" aria-label="Open mobile menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-primary-500/20" style="background-color: var(--bg-secondary);">
+      <div class="px-4 py-4 space-y-3">
+        <a href="courses/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.courses">Kurse</a>
+        <a href="business/" class="block text-primary-400 py-2" data-i18n="nav.business">Business</a>
+        <a href="pricing/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.prices">Preise</a>
+        <a href="app/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.app">SnappinQuiz App</a>
+        <a href="blog/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.blog">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="relative space-section-hero pt-32 pb-16 overflow-hidden">
+      <div class="absolute inset-0 bg-grid opacity-50"></div>
+      <div class="absolute top-1/4 -left-32 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 -right-32 w-96 h-96 bg-accent-500/20 rounded-full blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="font-pixel text-sm text-accent-400 mb-4 block space-overline">FÜR UNTERNEHMEN</span>
+            <h1 class="text-4xl sm:text-5xl font-bold text-white mb-6 space-title">Schulen Sie Ihr Team nachhaltig in Cybersecurity</h1>
+            <p class="text-lg text-gray-400 mb-8 space-lead">
+              Verwalten Sie Schulungen ohne Reibung und schützen Sie Ihr Unternehmen vor digitalen Bedrohungen.
+            </p>
+            <div class="w-full sm:w-auto">
+            <a
+              href="pricing/"
+              class="inline-flex w-full sm:w-auto justify-center text-center items-center gap-2 bg-gradient-to-r from-primary-500 to-accent-500 text-white px-8 py-4 rounded-xl font-semibold hover:opacity-90 active:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"
+            >
+              Preise ansehen
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-gray-300">DSGVO-konform</span>
+              <span class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-gray-300">Berichte und Fortschritt</span>
+              <span class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-gray-300">iOS, Android und Web</span>
+            </div>
+            </div>
+
+          <div class="card-hover content-library-filter-shell rounded-2xl p-6 sm:p-8">
+            <h2 class="text-xl font-semibold text-white mb-4">Jetzt Kontakt aufnehmen!</h2>
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label for="name" class="block text-sm font-medium mb-2">Name *</label>
+                <input id="name" name="name" type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-colors" placeholder="Ihr Name">
+              </div>
+              <div>
+                <label for="company" class="block text-sm font-medium mb-2">Unternehmen</label>
+                <input id="company" name="company" type="text" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-colors" placeholder="Ihre Firma">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium mb-2">E-Mail-Adresse *</label>
+                <input id="email" name="email" type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-colors" placeholder="name@firma.de">
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium mb-2">Nachricht *</label>
+                <textarea id="message" name="message" rows="4" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-colors resize-none" placeholder="Wie können wir Sie unterstützen?"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-gradient-to-r from-primary-500 to-accent-500 text-white py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400" aria-describedby="contact-form-status">
+                Kontakt aufnehmen
+              </button>
+              <p id="contact-form-status" data-contact-status class="text-sm text-gray-300 min-h-5" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative space-section-sm py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <article class="content-library-filter-shell card-hover rounded-2xl p-8 sm:p-10 text-center">
+          <span class="font-pixel text-sm text-primary-400 mb-4 block space-overline">FÜR UNTERNEHMEN</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4 space-title">Einfache, transparente Preise</h2>
+          <p class="text-gray-300 mb-8 max-w-2xl mx-auto">Wählen Sie den Plan, der zu Ihnen passt. Keine versteckten Kosten.</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="pricing/" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-6 py-3 text-sm font-semibold text-white hover:opacity-90 active:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Preise ansehen</a>
+            <a href="pricing/#team" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-gray-100 hover:bg-white/10 active:opacity-80 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Team-Plan vergleichen</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="relative space-section-md py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 space-header-md">
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4 space-title">Was Unternehmen an SnappinQuiz schätzen</h2>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="card-hover bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div class="w-12 h-12 bg-cyber-green/20 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">DSGVO-konform</h3>
+            <p class="text-sm text-gray-400">Datenschutzkonforme Trainings und sichere Integration in bestehende Prozesse.</p>
+          </article>
+          <article class="card-hover bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div class="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-6m3 6V7m3 10v-4m3 4V9M5 21h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Berichte und Fortschritt</h3>
+            <p class="text-sm text-gray-400">Klare Dashboards zu Teilnahme, Fortschritt und Sicherheitsniveau.</p>
+          </article>
+          <article class="card-hover bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div class="w-12 h-12 bg-accent-500/20 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2v5h6v-5c0-1.105-1.343-2-3-2zm0 0V6m0 12v-1m7-5h1M4 12H3"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Individuell angepasst</h3>
+            <p class="text-sm text-gray-400">Branchen- und rollenspezifische Inhalte für reale Risikoszenarien.</p>
+          </article>
+          <article class="card-hover bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div class="w-12 h-12 bg-cyber-blue/20 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">iOS, Android und Web</h3>
+            <p class="text-sm text-gray-400">Nahtloses Lernen auf jedem Gerät im Büro, Homeoffice und unterwegs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative space-section-lg py-24 overflow-hidden">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 space-header-md">
+          <span class="font-pixel text-sm text-primary-400 mb-4 block space-overline">SO FUNKTIONIERT'S</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4 space-title">In 3 Schritten zum Rollout</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="card-hover bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div class="font-pixel text-xs text-primary-400 mb-3">SCHRITT 1</div>
+            <h3 class="text-xl font-semibold text-white mb-2">Kickoff</h3>
+            <p class="text-gray-400">Ziele, Zielgruppen und Compliance-Anforderungen gemeinsam definieren.</p>
+          </article>
+          <article class="card-hover bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div class="font-pixel text-xs text-primary-400 mb-3">SCHRITT 2</div>
+            <h3 class="text-xl font-semibold text-white mb-2">Rollout</h3>
+            <p class="text-gray-400">Teams starten direkt mit den passenden Lernpfaden auf allen Kanälen.</p>
+          </article>
+          <article class="card-hover bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div class="font-pixel text-xs text-primary-400 mb-3">SCHRITT 3</div>
+            <h3 class="text-xl font-semibold text-white mb-2">Reporting</h3>
+            <p class="text-gray-400">Metriken, Fortschritt und konkrete Empfehlungen für den nächsten Schritt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative space-section-sm py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="content-library-filter-shell rounded-2xl p-8 md:p-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4 space-title">Sprechen Sie mit uns</h2>
+          <p class="text-gray-300 mb-8 space-lead max-w-2xl mx-auto">Haben Sie Fragen? Wir helfen Ihnen gerne weiter.</p>
+          <a
+            href="https://outlook.office.com/book/CybersecurityBeratung@toowoxx.de/?ismsaljsauthenabled=true"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full sm:w-auto justify-center text-center items-center gap-2 bg-gradient-to-r from-primary-500 to-accent-500 text-white px-8 py-4 rounded-xl font-semibold hover:opacity-90 active:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"
+          >
+            Termin vereinbaren
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @component:footer-standard -->
+
+  <script src="src/js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+

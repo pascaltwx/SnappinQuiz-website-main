@@ -1,0 +1,901 @@
+﻿<!DOCTYPE html>
+<html lang="de" class="scroll-smooth dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../../">
+  <meta name="description" content="SnappinQuiz Organisation-Dashboard Mockup mit Team-Fortschritt, Quiz-Status und Zertifikats&uuml;bersicht.">
+  <title>SnappinQuiz - Organisation Dashboard Mockup</title>
+  <noscript><meta http-equiv="refresh" content="0; url=../login/"></noscript>
+  <script>
+    (function guardOrganisationScreen() {
+      function safeGet(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+      const hasSession = safeGet("snappinquiz-mock-session") === "1";
+      const role = safeGet("snappinquiz-mock-role");
+      if (!hasSession) {
+        window.location.replace("../login/");
+        return;
+      }
+      if (["team_leader", "moderator"].includes(role)) {
+        window.location.replace("../teamleader/");
+        return;
+      }
+      if (!["admin", "org_admin"].includes(role)) {
+        window.location.replace("../profile/");
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <script src="src/js/tailwind-font-size-tokens.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {50:'#faf5ff',100:'#f3e8ff',200:'#e9d5ff',300:'#d8b4fe',400:'#c084fc',500:'#a855f7',600:'#9333ea',700:'#7e22ce',800:'#6b21a8',900:'#581c87'},
+            accent: {50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899'},
+            cyber: {dark:'#0a0a0f',darker:'#050508',purple:'#aa96d2',pink:'#fcd3eb',green:'#00ff88',blue:'#00d4ff'}
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          },
+          fontSize: window.SNAPPINQUIZ_FONT_SIZE_TOKENS,
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #050508;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+    }
+    .light, [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .light .bg-cyber-dark, [data-theme="light"] .bg-cyber-dark { background-color: #ffffff; }
+    .light .bg-cyber-darker, [data-theme="light"] .bg-cyber-darker { background-color: #f9fafb; }
+    .light .bg-white\/5, [data-theme="light"] .bg-white\/5 { background-color: rgba(0,0,0,0.03); }
+    .light .border-white\/10, [data-theme="light"] .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+    .light .text-white, [data-theme="light"] .text-white { color: var(--text-primary); }
+    .light .text-gray-300, [data-theme="light"] .text-gray-300 { color: var(--text-secondary); }
+    .light .text-gray-400, [data-theme="light"] .text-gray-400 { color: var(--text-secondary); }
+    .light .nav-blur, [data-theme="light"] .nav-blur { background-color: rgba(255,255,255,0.9); }
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .scanline {
+      background: linear-gradient(transparent 0%, rgba(168,85,247,0.03) 50%, transparent 100%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-link-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 120px;
+      white-space: nowrap;
+    }
+  </style>
+  <link rel="stylesheet" href="src/css/spacing.css">
+  <link rel="stylesheet" href="src/css/auth-mockup.css">
+  <link rel="stylesheet" href="src/css/feature-boxes.css">
+</head>
+
+<body class="bg-cyber-dark text-white font-sans antialiased">
+  <div class="fixed inset-0 scanline z-50 pointer-events-none"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 nav-blur bg-cyber-dark/80 border-b border-primary-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
+            <span class="font-pixel text-xs text-white">SQ</span>
+          </div>
+          <span class="font-pixel text-xs sm:text-sm text-white group-hover:text-primary-400 transition-colors">SnappinQuiz</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="courses/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.courses">Kurse</a>
+          <a href="business/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.business">Business</a>
+          <a href="app/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.app">SnappinQuiz App</a>
+          <a href="blog/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.blog">Blog</a>
+        </div>
+
+        <!-- @component:profile-menu -->
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-300 hover:text-white" aria-label="Mobiles MenÃ¼ Ã¶ffnen" aria-controls="mobile-menu" aria-expanded="false">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-primary-500/20" style="background-color: var(--bg-secondary);">
+      <div class="px-4 py-4 space-y-3">
+        <a href="courses/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.courses">Kurse</a>
+        <a href="business/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.business">Business</a>
+        <a href="app/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.app">SnappinQuiz App</a>
+        <a href="blog/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.blog">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="relative min-h-screen min-h-[100dvh] settings-main-offset pb-20">
+    <div class="absolute inset-0 bg-grid opacity-40"></div>
+    <div class="absolute top-20 -left-32 w-96 h-96 bg-primary-500/15 rounded-full blur-3xl"></div>
+    <div class="absolute top-12 -right-24 w-80 h-80 bg-accent-500/15 rounded-full blur-3xl"></div>
+
+    <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6" data-auth-mockup data-auth-screen="organisation">
+      <!-- @component:page-hero-centered -->
+
+      <section class="auth-mockup-panel rounded-2xl space-component-panel">
+        <div class="settings-shell">
+          <aside class="settings-sidebar">
+            <button type="button" data-admin-org-link class="settings-org-branding flex items-center gap-3 px-3 py-3 mb-3 rounded-lg bg-white/5 border border-white/10 w-full text-left hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+              <span class="settings-org-logo flex h-9 w-9 items-center justify-center rounded-md bg-gradient-to-br from-primary-500/30 to-accent-500/30 border border-primary-400/30 text-sm font-pixel text-primary-200 shrink-0" aria-hidden="true">A</span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-semibold text-white truncate" data-admin-org-name>ACME Corp GmbH</span>
+                <span class="block text-label-caption uppercase tracking-wide text-gray-400" data-admin-org-plan>Business Plan</span>
+              </span>
+            </button>
+            <nav data-admin-tab-list class="settings-nav-sections" role="tablist" aria-label="Organisation dashboard sections" aria-orientation="vertical">
+
+              <button id="admin-tab-overview" type="button" data-admin-tab-target="overview" data-admin-visible-roles="admin,org_admin" role="tab" aria-controls="admin-tab-panel-overview" aria-selected="true" tabindex="0" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>
+                <span data-profile-i18n="admin.tabs.overview">Dashboard</span>
+              </button>
+
+              <button id="admin-tab-users" type="button" data-admin-tab-target="users" data-admin-visible-roles="admin,org_admin" role="tab" aria-controls="admin-tab-panel-users" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="2"/><rect x="5" y="3" width="6" height="2"/><rect x="6" y="5" width="4" height="2"/><rect x="3" y="9" width="10" height="2"/><rect x="2" y="11" width="12" height="2"/><rect x="1" y="13" width="14" height="2"/></svg>
+                <span data-profile-i18n="admin.tabs.users">Nutzer & Rollen</span>
+              </button>
+
+              <button id="admin-tab-enrollments" type="button" data-admin-tab-target="enrollments" data-admin-visible-roles="admin,org_admin" role="tab" aria-controls="admin-tab-panel-enrollments" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="2"/><rect x="2" y="5" width="10" height="2"/><rect x="2" y="9" width="12" height="2"/><rect x="2" y="13" width="10" height="2"/></svg>
+                <span data-profile-i18n="admin.tabs.enrollments">Kurszuweisungen</span>
+              </button>
+
+              <button id="admin-tab-notifications" type="button" data-admin-tab-target="notifications" data-admin-visible-roles="admin,org_admin" role="tab" aria-controls="admin-tab-panel-notifications" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="2"/><rect x="6" y="3" width="4" height="2"/><rect x="4" y="5" width="8" height="2"/><rect x="3" y="7" width="10" height="2"/><rect x="2" y="9" width="12" height="2"/><rect x="5" y="12" width="6" height="2"/></svg>
+                <span data-profile-i18n="admin.tabs.notifications">Anfragen</span>
+              </button>
+
+              <button id="teamleader-tab-my-team" type="button" data-admin-tab-target="my-team" data-admin-visible-roles="team_leader,moderator" role="tab" aria-controls="admin-tab-panel-my-team" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="4" y="1" width="8" height="2"/><rect x="3" y="3" width="10" height="2"/><rect x="2" y="5" width="12" height="2"/><rect x="3" y="8" width="10" height="2"/><rect x="4" y="11" width="8" height="2"/><rect x="5" y="13" width="6" height="2"/></svg>
+                <span data-profile-i18n="teamleader.tabs.myTeam">Mein Team</span>
+              </button>
+
+              <button id="teamleader-tab-progress-tracking" type="button" data-admin-tab-target="progress-tracking" data-admin-visible-roles="team_leader,moderator" role="tab" aria-controls="admin-tab-panel-progress-tracking" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="2" y="12" width="2" height="3"/><rect x="6" y="9" width="2" height="6"/><rect x="10" y="6" width="2" height="9"/><rect x="14" y="3" width="2" height="12"/></svg>
+                <span data-profile-i18n="teamleader.tabs.progressTracking">Progress Tracking</span>
+              </button>
+
+              <button id="teamleader-tab-certificates" type="button" data-admin-tab-target="team-certificates" data-admin-visible-roles="team_leader,moderator" role="tab" aria-controls="admin-tab-panel-team-certificates" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="2"/><rect x="2" y="3" width="12" height="8"/><rect x="4" y="5" width="8" height="2"/><rect x="6" y="11" width="2" height="4"/><rect x="8" y="11" width="2" height="4"/></svg>
+                <span data-profile-i18n="teamleader.tabs.certificates">Zertifikate</span>
+              </button>
+
+              <button id="teamleader-tab-team-settings" type="button" data-admin-tab-target="team-settings" data-admin-visible-roles="team_leader,moderator" role="tab" aria-controls="admin-tab-panel-team-settings" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="6" y="0" width="4" height="2"/><rect x="0" y="6" width="2" height="4"/><rect x="14" y="6" width="2" height="4"/><rect x="6" y="14" width="4" height="2"/><rect x="4" y="4" width="8" height="8"/></svg>
+                <span data-profile-i18n="teamleader.tabs.teamSettings">Team-Einstellungen</span>
+              </button>
+
+              <button id="admin-tab-teams" type="button" data-admin-tab-target="teams" data-admin-visible-roles="admin,org_admin" role="tab" aria-controls="admin-tab-panel-teams" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="3" y="1" width="4" height="2"/><rect x="2" y="3" width="6" height="2"/><rect x="3" y="5" width="4" height="2"/><rect x="0" y="9" width="10" height="2"/><rect x="9" y="1" width="4" height="2"/><rect x="8" y="3" width="6" height="2"/><rect x="9" y="5" width="4" height="2"/><rect x="6" y="9" width="10" height="2"/><rect x="1" y="13" width="14" height="2"/></svg>
+                <span data-profile-i18n="admin.tabs.teams">Teams</span>
+              </button>
+
+              <button id="admin-tab-course-management" type="button" data-admin-tab-target="course-management" data-admin-visible-roles="admin,org_admin" role="tab" aria-controls="admin-tab-panel-course-management" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="2"/><rect x="2" y="3" width="2" height="10"/><rect x="4" y="3" width="10" height="2"/><rect x="12" y="3" width="2" height="10"/><rect x="2" y="13" width="12" height="2"/><rect x="5" y="7" width="6" height="2"/></svg>
+                <span data-profile-i18n="admin.tabs.courseManagement">Kursverwaltung</span>
+              </button>
+
+              <button id="admin-tab-blog-management" type="button" data-admin-tab-target="blog-management" data-admin-visible-roles="admin" role="tab" aria-controls="admin-tab-panel-blog-management" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="2"/><rect x="3" y="3" width="2" height="12"/><rect x="11" y="3" width="2" height="12"/><rect x="5" y="5" width="6" height="2"/><rect x="5" y="8" width="6" height="2"/><rect x="5" y="11" width="4" height="2"/></svg>
+                <span data-profile-i18n="admin.tabs.blogManagement">Blog</span>
+              </button>
+
+              <button id="admin-tab-roles-permissions" type="button" data-admin-tab-target="roles-permissions" data-admin-visible-roles="admin" role="tab" aria-controls="admin-tab-panel-roles-permissions" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="5" y="0" width="6" height="2"/><rect x="4" y="2" width="2" height="4"/><rect x="10" y="2" width="2" height="4"/><rect x="2" y="6" width="12" height="2"/><rect x="2" y="8" width="12" height="2"/><rect x="2" y="10" width="12" height="2"/><rect x="2" y="12" width="12" height="2"/><rect x="7" y="9" width="2" height="4"/></svg>
+                <span data-profile-i18n="admin.tabs.rolesPermissions">Rollen & Rechte</span>
+              </button>
+
+              <button id="admin-tab-reports-compliance" type="button" data-admin-tab-target="reports-compliance" data-admin-visible-roles="admin,org_admin" role="tab" aria-controls="admin-tab-panel-reports-compliance" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="2"/><rect x="2" y="5" width="3" height="10"/><rect x="6" y="8" width="3" height="7"/><rect x="10" y="6" width="3" height="9"/></svg>
+                <span data-profile-i18n="admin.tabs.reportsCompliance">Reports & Compliance</span>
+              </button>
+
+              <button id="admin-tab-platform-settings" type="button" data-admin-tab-target="platform-settings" data-admin-visible-roles="admin,org_admin" role="tab" aria-controls="admin-tab-panel-platform-settings" aria-selected="false" tabindex="-1" class="settings-tab-button text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="settings-nav-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="6" y="0" width="4" height="2"/><rect x="0" y="6" width="2" height="4"/><rect x="14" y="6" width="2" height="4"/><rect x="6" y="14" width="4" height="2"/><rect x="2" y="2" width="2" height="2"/><rect x="12" y="2" width="2" height="2"/><rect x="2" y="12" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/><rect x="4" y="4" width="8" height="8"/><rect x="6" y="6" width="4" height="4" fill="none" stroke="none"/><rect x="6" y="6" width="4" height="4" style="fill:var(--bg-primary, #0a0a0f)"/></svg>
+                <span data-profile-i18n="admin.tabs.platformSettings">Plattform & Org.</span>
+              </button>
+
+            </nav>
+          </aside>
+
+          <section class="settings-content">
+            <div data-admin-overview-header>
+              <h2 class="font-pixel text-sm text-primary-400" data-profile-i18n="admin.tabs.overview">Ãœbersicht</h2>
+            </div>
+            <p data-admin-role-scope class="text-xs text-gray-400"></p>
+            <p data-admin-status class="auth-mockup-status text-sm w-full empty:hidden" role="status" aria-live="polite"></p>
+
+            <section id="admin-tab-panel-overview" data-admin-tab-panel="overview" data-admin-visible-roles="admin,org_admin" role="tabpanel" aria-labelledby="admin-tab-overview" aria-hidden="false" class="settings-panel space-y-4">
+
+          <!-- KPI Cards -->
+          <div class="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <article class="sq-feature-box">
+              <span class="sq-feature-icon-wrap bg-primary-500/20" aria-hidden="true">
+                <svg class="sq-feature-icon text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-5.13a4 4 0 11-8 0 4 4 0 018 0zm6 0a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </span>
+              <p class="sq-feature-title" data-profile-i18n="admin.kpi.activeUsers">Aktive Nutzer</p>
+              <p class="sq-feature-value text-primary-300" data-admin-active-users>0</p>
+              <p data-admin-kpi-trend-users class="mt-1 text-xs text-green-400"></p>
+            </article>
+            <article class="sq-feature-box">
+              <span class="sq-feature-icon-wrap bg-cyber-blue/20" aria-hidden="true">
+                <svg class="sq-feature-icon text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+              <p class="sq-feature-title" data-profile-i18n="admin.kpi.completedQuizzes">Quizzes abgeschlossen</p>
+              <p class="sq-feature-value" style="color:#67e8f9" data-admin-finished-quizzes>0</p>
+              <p data-admin-kpi-trend-quizzes class="mt-1 text-xs text-green-400"></p>
+            </article>
+            <article class="sq-feature-box">
+              <span class="sq-feature-icon-wrap bg-cyber-green/20" aria-hidden="true">
+                <svg class="sq-feature-icon text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zm5-4h4v4h-4V3z"/></svg>
+              </span>
+              <p class="sq-feature-title" data-profile-i18n="admin.kpi.certificatesIssued">Zertifikate erreicht</p>
+              <p class="sq-feature-value" style="color:#6ee7b7" data-admin-certificates>0</p>
+              <p data-admin-kpi-trend-certs class="mt-1 text-xs text-gray-400"></p>
+            </article>
+            <article class="sq-feature-box">
+              <span class="sq-feature-icon-wrap bg-accent-500/20" aria-hidden="true">
+                <svg class="sq-feature-icon text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </span>
+              <p class="sq-feature-title" data-admin-i18n="reports.activeLearners">Aktive Lernende</p>
+              <p class="sq-feature-value" style="color:#f9a8d4" data-admin-active-learners>0</p>
+              <p data-admin-active-learners-sub class="mt-1 text-xs text-gray-400"></p>
+            </article>
+          </div>
+
+          <!-- Course Assignments -->
+          <section class="auth-mockup-panel rounded-2xl overflow-hidden" aria-label="Course assignments table">
+            <div class="space-component-panel border-b border-white/10 flex items-center justify-between gap-3">
+              <h3 class="text-lg font-semibold text-white" data-admin-i18n="dashboard.courseProgress">Kursfortschritt</h3>
+              <button type="button" data-admin-expand="assignments" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-300 hover:text-primary-200">
+                <span data-admin-i18n="dashboard.showAll">Alle anzeigen</span>
+                <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="5" y="2" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="7" y="8" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/></svg>
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead data-admin-dashboard-assignments-thead class="bg-white/5 text-gray-300"></thead>
+                <tbody data-admin-dashboard-assignments class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- User Progress (Admin dashboard base) -->
+          <section class="auth-mockup-panel rounded-2xl overflow-hidden" aria-label="User progress table">
+            <div class="space-component-panel border-b border-white/10 flex items-center justify-between gap-3">
+              <h3 class="text-lg font-semibold text-white" data-profile-i18n="admin.table.title">Team Fortschritt</h3>
+            </div>
+            <div class="overflow-x-auto admin-table-scroll">
+              <table class="w-full text-sm">
+                <thead class="bg-white/5 text-gray-300">
+                  <tr>
+                    <th scope="col" class="px-4 py-2 text-left font-medium text-xs" data-admin-i18n="table.user">Nutzer</th>
+                    <th scope="col" class="px-4 py-2 text-left font-medium text-xs">Status</th>
+                    <th scope="col" class="px-4 py-2 text-center font-medium text-xs" data-admin-i18n="reports.certs">Zert.</th>
+                  </tr>
+                </thead>
+                <tbody data-admin-users-table class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Completion by Course + Activity by Team (migrating) -->
+          <div class="grid gap-4 grid-cols-1 lg:grid-cols-2">
+            <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="text-lg font-semibold text-white" data-admin-i18n="reports.completionByCourse">Abschlussrate nach Kurs</h3>
+                <button type="button" data-admin-expand="course-bars" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-300 hover:text-primary-200">
+                  <span data-admin-i18n="dashboard.showAll">Alle anzeigen</span>
+                  <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="5" y="2" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="7" y="8" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/></svg>
+                </button>
+              </div>
+              <div data-admin-dashboard-reports-course-bars class="space-y-3"></div>
+            </section>
+
+            <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="text-lg font-semibold text-white" data-admin-i18n="reports.activityByTeam">AktivitÃ¤t nach Team</h3>
+                <button type="button" data-admin-expand="team-bars" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-300 hover:text-primary-200">
+                  <span data-admin-i18n="dashboard.showAll">Alle anzeigen</span>
+                  <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="5" y="2" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="7" y="8" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/></svg>
+                </button>
+              </div>
+              <div data-admin-reports-team-bars class="space-y-3"></div>
+            </section>
+          </div>
+
+          <!-- Top Learners + Recent Activity -->
+          <div class="grid gap-4 grid-cols-1 lg:grid-cols-2">
+            <section class="auth-mockup-panel rounded-2xl overflow-hidden">
+              <div class="space-component-panel border-b border-white/10 flex items-center justify-between gap-3">
+                <h3 class="text-lg font-semibold text-white" data-admin-i18n="reports.topLearners">Top Lernende</h3>
+                <button type="button" data-admin-expand="top-learners" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-300 hover:text-primary-200">
+                  <span data-admin-i18n="dashboard.showAll">Alle anzeigen</span>
+                  <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="5" y="2" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="7" y="8" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/></svg>
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                  <thead class="bg-white/5 text-gray-300">
+                    <tr>
+                      <th scope="col" class="px-4 py-2 text-left font-medium text-xs" data-admin-i18n="table.user">Nutzer</th>
+                      <th scope="col" class="px-4 py-2 text-center font-medium text-xs">Quiz</th>
+                      <th scope="col" class="px-4 py-2 text-center font-medium text-xs" data-admin-i18n="reports.certs">Zert.</th>
+                    </tr>
+                  </thead>
+                  <tbody data-admin-reports-top-learners class="divide-y divide-white/10"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="auth-mockup-panel rounded-2xl space-component-panel">
+              <h3 class="text-lg font-semibold text-white mb-3" data-admin-i18n="dashboard.recentActivity">Letzte AktivitÃ¤t</h3>
+              <ul data-admin-dashboard-activity class="space-y-3"></ul>
+            </section>
+          </div>
+
+        </section>
+
+            <section id="admin-tab-panel-enrollments" data-admin-tab-panel="enrollments" data-admin-visible-roles="admin,org_admin" role="tabpanel" aria-labelledby="admin-tab-enrollments" aria-hidden="true" class="settings-panel hidden space-y-4">
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-pixel text-sm text-primary-400" data-profile-i18n="admin.tabs.enrollments">Kurszuweisungen</h2>
+          </div>
+
+          <p data-admin-enrollments-summary class="text-sm text-gray-300"></p>
+          <div data-admin-enrollments-filters class="flex flex-wrap gap-2"></div>
+
+          <section class="auth-mockup-panel rounded-2xl overflow-hidden" aria-label="Enrollments table">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead data-admin-enrollments-thead class="bg-white/5 text-gray-300"></thead>
+                <tbody data-admin-enrollments-table class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </section>
+
+        </section>
+
+            <section id="admin-tab-panel-notifications" data-admin-tab-panel="notifications" data-admin-visible-roles="admin,org_admin" role="tabpanel" aria-labelledby="admin-tab-notifications" aria-hidden="true" class="settings-panel hidden space-y-4">
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-pixel text-sm text-primary-400" data-profile-i18n="admin.tabs.notifications">Anfragen</h2>
+          </div>
+
+          <p data-admin-requests-summary class="text-sm text-gray-400"></p>
+          <ul data-admin-notifications-list class="grid gap-3" aria-live="polite"></ul>
+
+        </section>
+
+            <section id="admin-tab-panel-reports-compliance" data-admin-tab-panel="reports-compliance" data-admin-visible-roles="admin,org_admin" role="tabpanel" aria-labelledby="admin-tab-reports-compliance" aria-hidden="true" class="settings-panel hidden space-y-4">
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-pixel text-sm text-primary-400" data-profile-i18n="admin.tabs.reportsCompliance">Reports &amp; Compliance</h2>
+          </div>
+
+          <div class="auth-mockup-panel rounded-2xl space-component-panel space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p data-admin-reports-period class="text-sm text-gray-300"></p>
+              <div class="flex gap-2">
+                <button type="button" data-admin-expand="course-bars" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-primary-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                  <span data-admin-i18n="reports.completionByCourse">Abschlussrate nach Kurs</span>
+                </button>
+                <button type="button" data-admin-expand="team-bars" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-primary-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                  <span data-admin-i18n="reports.activityByTeam">Aktivit&auml;t nach Team</span>
+                </button>
+              </div>
+            </div>
+            <div data-admin-reports-kpis class="grid gap-3 sm:grid-cols-3"></div>
+          </div>
+
+          <div class="grid gap-4 grid-cols-1 lg:grid-cols-2">
+            <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+              <h3 class="text-lg font-semibold text-white" data-admin-i18n="reports.completionByCourse">Abschlussrate nach Kurs</h3>
+              <div data-admin-reports-course-bars class="space-y-3"></div>
+            </section>
+            <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+              <h3 class="text-lg font-semibold text-white" data-admin-i18n="reports.activityByTeam">Aktivit&auml;t nach Team</h3>
+              <div data-admin-dashboard-reports-team-bars class="space-y-3"></div>
+            </section>
+          </div>
+
+          <section class="auth-mockup-panel rounded-2xl overflow-hidden">
+            <div class="space-component-panel border-b border-white/10 flex items-center justify-between gap-3">
+              <h3 class="text-lg font-semibold text-white" data-admin-i18n="reports.topLearners">Top Lernende</h3>
+              <button type="button" data-admin-expand="top-learners" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-300 hover:text-primary-200">
+                <span data-admin-i18n="dashboard.showAll">Alle anzeigen</span>
+                <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="5" y="2" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="9" y="6" width="2" height="2"/><rect x="7" y="8" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/></svg>
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-white/5 text-gray-300">
+                  <tr>
+                    <th scope="col" class="px-4 py-2 text-left font-medium text-xs" data-admin-i18n="table.user">Nutzer</th>
+                    <th scope="col" class="px-4 py-2 text-center font-medium text-xs">Quiz</th>
+                    <th scope="col" class="px-4 py-2 text-center font-medium text-xs" data-admin-i18n="reports.certs">Zert.</th>
+                  </tr>
+                </thead>
+                  <tbody data-admin-dashboard-top-learners class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </section>
+
+        </section>
+
+            <section id="admin-tab-panel-my-team" data-admin-tab-panel="my-team" data-admin-visible-roles="team_leader,moderator" role="tabpanel" aria-labelledby="teamleader-tab-my-team" aria-hidden="true" class="settings-panel hidden space-y-4">
+              <section class="auth-mockup-panel rounded-2xl overflow-hidden">
+                <div class="space-component-panel border-b border-white/10">
+                  <h2 data-profile-i18n="teamleader.myTeam.title" class="text-xl font-semibold text-white">Mein Team</h2>
+                </div>
+                <div class="overflow-x-auto admin-table-scroll">
+                  <table class="w-full text-sm">
+                    <thead class="bg-white/5 text-gray-300">
+                      <tr>
+                        <th data-profile-i18n="teamleader.myTeam.member" scope="col" class="px-4 py-3 text-left font-medium">Mitarbeiter</th>
+                        <th data-profile-i18n="teamleader.myTeam.assigned" scope="col" class="px-4 py-3 text-left font-medium">Zugewiesene Kurse</th>
+                        <th data-profile-i18n="teamleader.myTeam.status" scope="col" class="px-4 py-3 text-left font-medium">Status</th>
+                        <th data-profile-i18n="teamleader.myTeam.lastActive" scope="col" class="px-4 py-3 text-left font-medium">Zuletzt aktiv</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/10 text-gray-300">
+                      <tr><td class="px-4 py-3">Anna M.</td><td class="px-4 py-3">3</td><td class="px-4 py-3">In Progress</td><td class="px-4 py-3">Today</td></tr>
+                      <tr><td class="px-4 py-3">Ben K.</td><td class="px-4 py-3">2</td><td class="px-4 py-3">Overdue</td><td class="px-4 py-3">Yesterday</td></tr>
+                      <tr><td class="px-4 py-3">Chris R.</td><td class="px-4 py-3">1</td><td class="px-4 py-3">Completed</td><td class="px-4 py-3">2 days ago</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+
+            <section id="admin-tab-panel-progress-tracking" data-admin-tab-panel="progress-tracking" data-admin-visible-roles="team_leader,moderator" role="tabpanel" aria-labelledby="teamleader-tab-progress-tracking" aria-hidden="true" class="settings-panel hidden space-y-4">
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+                <h2 data-profile-i18n="teamleader.progress.title" class="text-lg font-semibold text-white">Team-Fortschritt</h2>
+                <ul class="space-y-2 text-sm text-gray-300 list-disc pl-5">
+                  <li data-profile-i18n="teamleader.progress.itemOne">Team Completion Rate: 76%</li>
+                  <li data-profile-i18n="teamleader.progress.itemTwo">Overdue Members: 2</li>
+                  <li data-profile-i18n="teamleader.progress.itemThree">At-Risk Members: 1</li>
+                </ul>
+              </section>
+            </section>
+
+            <section id="admin-tab-panel-team-certificates" data-admin-tab-panel="team-certificates" data-admin-visible-roles="team_leader,moderator" role="tabpanel" aria-labelledby="teamleader-tab-certificates" aria-hidden="true" class="settings-panel hidden space-y-4">
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+                <h2 data-profile-i18n="teamleader.certificates.title" class="text-lg font-semibold text-white">Team-Zertifikate</h2>
+                <ul class="space-y-2 text-sm text-gray-300 list-disc pl-5">
+                  <li data-profile-i18n="teamleader.certificates.itemOne">Anna M. . IT-Sicherheit Grundlagen . 01/03/2026</li>
+                  <li data-profile-i18n="teamleader.certificates.itemTwo">Emre T. . Phishing Awareness Pro . 27/02/2026</li>
+                </ul>
+              </section>
+            </section>
+
+            <section id="admin-tab-panel-team-settings" data-admin-tab-panel="team-settings" data-admin-visible-roles="team_leader,moderator" role="tabpanel" aria-labelledby="teamleader-tab-team-settings" aria-hidden="true" class="settings-panel hidden space-y-4">
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+                <h2 data-profile-i18n="teamleader.settings.title" class="text-lg font-semibold text-white">Team-Einstellungen</h2>
+                <ul class="space-y-2 text-sm text-gray-300 list-disc pl-5">
+                  <li data-profile-i18n="teamleader.settings.itemOne">Reminder-Frequenz: Woechentlich</li>
+                  <li data-profile-i18n="teamleader.settings.itemTwo">F&auml;lligkeitswarnung: 7 Tage vorher</li>
+                  <li data-profile-i18n="teamleader.settings.itemThree">Teamansicht: Fortschritt zuerst</li>
+                </ul>
+              </section>
+            </section>
+
+            <section id="admin-tab-panel-users" data-admin-tab-panel="users" data-admin-visible-roles="admin,org_admin" role="tabpanel" aria-labelledby="admin-tab-users" aria-hidden="true" class="settings-panel hidden space-y-4">
+
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-pixel text-sm text-primary-400" data-profile-i18n="admin.tabs.users">Nutzer & Rollen</h2>
+            <div class="flex gap-2">
+              <button type="button" class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-gray-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="8"/><rect x="4" y="6" width="2" height="2"/><rect x="10" y="6" width="2" height="2"/><rect x="2" y="12" width="12" height="2"/><rect x="2" y="10" width="2" height="2"/><rect x="12" y="10" width="2" height="2"/></svg>
+                <span data-admin-i18n="btn.export">Export</span>
+              </button>
+              <button type="button" data-admin-invite-user class="auth-mockup-btn-admin-primary gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12"/><rect x="2" y="7" width="12" height="2"/></svg>
+                <span data-admin-i18n="btn.inviteUser">Nutzer einladen</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Users Table -->
+          <div class="grid gap-4 lg:grid-cols-5">
+            <section class="auth-mockup-panel rounded-2xl overflow-hidden lg:col-span-3" aria-label="Users table">
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                  <thead data-admin-users-thead class="bg-white/5 text-gray-300"></thead>
+                  <tbody data-admin-users-page-table class="divide-y divide-white/10"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="space-y-4 lg:col-span-2">
+              <div data-admin-selected-context class="rounded-2xl border border-white/10 bg-white/5 p-4" aria-live="polite">
+                <p data-admin-selected-context-label class="text-xs uppercase tracking-wide text-gray-400 font-bold">Ausgew&auml;hlter Nutzer</p>
+                <p data-admin-selected-context-value class="mt-1 text-sm font-semibold text-white" data-admin-selected-user>Kein Nutzer ausgew&auml;hlt</p>
+              </div>
+
+              <p data-admin-helper class="text-sm text-gray-400">W&auml;hle links einen Nutzer aus, um Details und Kurse zu verwalten.</p>
+
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+                <h3 class="text-xs uppercase tracking-wide text-gray-400 font-bold" data-admin-i18n="admin.users.roleTitle">Rollenmanagement</h3>
+                <label class="text-sm text-gray-300" for="admin-user-role" data-admin-i18n="admin.users.selectedRole">Rolle des ausgew&auml;hlten Nutzers</label>
+                <select id="admin-user-role" data-admin-user-role class="auth-mockup-select w-full rounded-xl px-3 py-2 text-sm">
+                  <option value="user">User</option>
+                  <option value="moderator">Moderator</option>
+                  <option value="team_leader">Teamleader</option>
+                </select>
+                <p data-admin-role-capabilities class="text-xs text-gray-400"></p>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  <button type="button" data-admin-save-role class="auth-mockup-btn-admin-primary w-full" data-admin-i18n="admin.users.roleSave">Rolle speichern</button>
+                  <button type="button" data-admin-delete-user class="auth-mockup-btn-admin-danger w-full" data-profile-i18n="admin.users.delete">Nutzer l&ouml;schen</button>
+                </div>
+              </section>
+
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+                <h3 class="text-xs uppercase tracking-wide text-gray-400 font-bold" data-admin-i18n="admin.enrollments.title">Kurszuweisungen</h3>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <p class="text-sm font-semibold text-white" data-admin-i18n="admin.enrollments.enrolled">Eingeschrieben</p>
+                    <ul data-admin-enrolled class="mt-2 space-y-2 text-sm text-gray-300"></ul>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-white" data-admin-i18n="admin.enrollments.notEnrolled">Nicht eingeschrieben</p>
+                    <ul data-admin-not-enrolled class="mt-2 space-y-2 text-sm text-gray-300"></ul>
+                  </div>
+                </div>
+              </section>
+
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+                <h3 class="text-xs uppercase tracking-wide text-gray-400 font-bold" data-admin-i18n="admin.users.createTitle">Nutzer anlegen</h3>
+                <form data-admin-create-form class="grid gap-3">
+                  <label class="text-sm text-gray-300" for="admin-create-name" data-admin-i18n="profile.name">Name</label>
+                  <input id="admin-create-name" data-admin-create-name class="auth-mockup-input rounded-xl px-3 py-2" type="text" autocomplete="name" required>
+
+                  <label class="text-sm text-gray-300" for="admin-create-email" data-admin-i18n="profile.email">E-Mail</label>
+                  <input id="admin-create-email" data-admin-create-email class="auth-mockup-input rounded-xl px-3 py-2" type="email" autocomplete="email" required>
+
+                  <label class="text-sm text-gray-300" for="admin-create-role" data-admin-i18n="admin.users.createRole">Rolle</label>
+                  <select id="admin-create-role" data-admin-create-role class="auth-mockup-select w-full rounded-xl px-3 py-2 text-sm">
+                    <option value="user">User</option>
+                    <option value="moderator">Moderator</option>
+                    <option value="team_leader">Teamleader</option>
+                  </select>
+
+                  <label class="inline-flex items-center gap-3 text-sm text-gray-300">
+                    <input type="checkbox" data-admin-create-active checked class="h-5 w-5 shrink-0 rounded border border-white/20 bg-white/5 accent-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                    <span data-admin-i18n="admin.users.active">Aktiv</span>
+                  </label>
+
+                  <button type="submit" class="auth-mockup-btn-admin-primary" data-admin-i18n="admin.users.createSubmit">Nutzer erstellen</button>
+                </form>
+              </section>
+            </aside>
+          </div>
+
+        </section>
+
+            <section id="admin-tab-panel-roles-permissions" data-admin-tab-panel="roles-permissions" data-admin-visible-roles="admin" role="tabpanel" aria-labelledby="admin-tab-roles-permissions" aria-hidden="true" class="settings-panel hidden space-y-4">
+
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-pixel text-sm text-primary-400 mb-1" data-profile-i18n="admin.tabs.rolesPermissions">Rollen & Rechte</h2>
+              <p data-admin-roles-summary class="text-sm text-gray-400"></p>
+            </div>
+          </div>
+
+          <!-- Permissions Matrix -->
+          <section class="auth-mockup-panel rounded-2xl overflow-hidden">
+            <div class="space-component-panel border-b border-white/10">
+              <h3 data-admin-matrix-title class="text-lg font-semibold text-white">Berechtigungsmatrix</h3>
+              <p data-admin-matrix-legend class="text-xs text-gray-400 mt-1"></p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-white/5">
+                  <tr>
+                    <th data-admin-matrix-perm-head scope="col" class="px-4 py-3 text-left text-xs uppercase tracking-wide text-gray-400 font-medium">Berechtigung</th>
+                    <th data-admin-matrix-role-head scope="col" class="px-4 py-3 text-center"></th>
+                    <th data-admin-matrix-role-head scope="col" class="px-4 py-3 text-center"></th>
+                    <th data-admin-matrix-role-head scope="col" class="px-4 py-3 text-center"></th>
+                    <th data-admin-matrix-role-head scope="col" class="px-4 py-3 text-center"></th>
+                  </tr>
+                </thead>
+                <tbody data-admin-matrix-body class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Restricted note -->
+          <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4">
+            <p data-admin-matrix-note class="text-sm text-amber-200/90">
+              <span class="text-amber-400 font-bold">â—†</span>
+            </p>
+          </div>
+
+          </section>
+
+            <section id="admin-tab-panel-teams" data-admin-tab-panel="teams" data-admin-visible-roles="admin,org_admin" role="tabpanel" aria-labelledby="admin-tab-teams" aria-hidden="true" class="settings-panel hidden space-y-4">
+
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-pixel text-sm text-primary-400">Teams</h2>
+            <button type="button" data-admin-create-team class="auth-mockup-btn-admin-primary gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12"/><rect x="2" y="7" width="12" height="2"/></svg>
+              <span data-admin-i18n="teams.createTeam">Team erstellen</span>
+            </button>
+          </div>
+
+          <!-- Teams Table -->
+          <section class="auth-mockup-panel rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead data-admin-teams-thead class="bg-white/5 text-gray-300"></thead>
+                <tbody data-admin-teams-table class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </section>
+
+
+          </section>
+
+            <section id="admin-tab-panel-course-management" data-admin-tab-panel="course-management" data-admin-visible-roles="admin,org_admin" role="tabpanel" aria-labelledby="admin-tab-course-management" aria-hidden="true" class="settings-panel hidden space-y-4">
+
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-pixel text-sm text-primary-400" data-profile-i18n="admin.tabs.courseManagement">Kursverwaltung</h2>
+            <div class="flex gap-2">
+              <button type="button" data-admin-create-course class="auth-mockup-btn-admin-primary gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12"/><rect x="2" y="7" width="12" height="2"/></svg>
+                <span data-admin-i18n="courses.create">Kurs erstellen</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Courses Table -->
+          <section class="auth-mockup-panel rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead data-admin-courses-thead class="bg-white/5 text-gray-300"></thead>
+                <tbody data-admin-courses-table class="divide-y divide-white/10"></tbody>
+              </table>
+            </div>
+          </section>
+
+          </section>
+
+            <section id="admin-tab-panel-blog-management" data-admin-tab-panel="blog-management" data-admin-visible-roles="admin" role="tabpanel" aria-labelledby="admin-tab-blog-management" aria-hidden="true" class="settings-panel hidden space-y-4">
+
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-pixel text-sm text-primary-400" data-profile-i18n="admin.tabs.blogManagement">Blog</h2>
+            <div class="flex gap-2">
+              <button type="button" data-admin-create-blog class="auth-mockup-btn-admin-primary gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="7" y="2" width="2" height="12"/><rect x="2" y="7" width="12" height="2"/></svg>
+                <span data-admin-i18n="blog.create">Eintrag erstellen</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid gap-4 lg:grid-cols-5">
+            <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3 lg:col-span-3">
+              <h3 class="text-xs uppercase tracking-wide text-gray-400 font-bold" data-admin-i18n="blog.entriesTitle">Eintr&auml;ge</h3>
+              <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-gray-300">
+                <p class="font-semibold text-white" data-admin-i18n="blog.placeholderTitle">Blog-Management (Mockup)</p>
+                <p class="mt-1 text-xs text-gray-400" data-admin-i18n="blog.placeholderHint">Hier kommen Listen, Filter und Status (Entwurf/Ver&ouml;ffentlicht) hin.</p>
+              </div>
+            </section>
+
+            <aside class="space-y-4 lg:col-span-2">
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+                <h3 class="text-xs uppercase tracking-wide text-gray-400 font-bold" data-admin-i18n="blog.createTitle">Neuer Eintrag</h3>
+                <form class="grid gap-3">
+                  <label class="text-sm text-gray-300" for="admin-blog-title" data-admin-i18n="blog.title">Titel</label>
+                  <input id="admin-blog-title" class="auth-mockup-input rounded-xl px-3 py-2" type="text" autocomplete="off" required>
+
+                  <label class="text-sm text-gray-300" for="admin-blog-status" data-admin-i18n="blog.status">Status</label>
+                  <select id="admin-blog-status" class="auth-mockup-select w-full rounded-xl px-3 py-2 text-sm">
+                    <option value="draft" data-admin-i18n="blog.draft">Entwurf</option>
+                    <option value="published" data-admin-i18n="blog.published">Ver&ouml;ffentlicht</option>
+                  </select>
+
+                  <button type="button" data-admin-create-blog class="auth-mockup-btn-admin-primary" data-admin-i18n="blog.create">Eintrag erstellen</button>
+                </form>
+              </section>
+            </aside>
+          </div>
+
+          </section>
+
+            <section id="admin-tab-panel-platform-settings" data-admin-platform-panel data-admin-tab-panel="platform-settings" data-admin-visible-roles="admin,org_admin" role="tabpanel" aria-labelledby="admin-tab-platform-settings" aria-hidden="true" class="settings-panel hidden space-y-4">
+
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-pixel text-sm text-primary-400">Plattform & Organisation</h2>
+            <div class="flex gap-2">
+              <button type="button" data-admin-platform-edit class="auth-mockup-btn-admin-primary gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="2" y="11" width="9" height="2"/><rect x="11" y="3" width="2" height="9"/><rect x="3" y="3" width="9" height="2"/></svg>
+                <span data-admin-i18n="platform.edit">Bearbeiten</span>
+              </button>
+              <button type="button" data-admin-platform-cancel class="hidden inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-gray-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">
+                <span data-admin-i18n="platform.cancel">Abbrechen</span>
+              </button>
+              <button type="button" data-admin-platform-save class="hidden auth-mockup-btn-admin-primary gap-2" data-admin-i18n="platform.save">Ã„nderungen speichern</button>
+            </div>
+          </div>
+
+          <div class="grid gap-4 lg:grid-cols-5">
+            <!-- Left column (3/5) -->
+            <div class="lg:col-span-3 space-y-4">
+
+              <!-- Organisation -->
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-4">
+                <h3 class="text-xs uppercase tracking-wide text-gray-400 font-bold border-b border-white/10 pb-2" data-admin-i18n="platform.orgTitle">Organisation</h3>
+                <div class="flex items-center justify-between gap-4">
+                  <div><p class="text-sm font-semibold text-white" data-admin-i18n="platform.orgName">Organisationsname</p><p class="text-xs text-gray-400" data-admin-i18n="platform.orgNameHint">Ã–ffentlich sichtbar</p></div>
+                  <input type="text" value="ACME Corp GmbH" class="rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-sm text-white w-48 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400" style="background-color:#1a1a2e">
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <div><p class="text-sm font-semibold text-white">Domain</p><p class="text-xs text-gray-400" data-admin-i18n="platform.domainHint">Nutzer-E-Mail-Endung</p></div>
+                  <input type="text" value="acme.local" class="rounded-lg bg-white/5 border border-white/10 px-3 py-1.5 text-sm text-white w-48 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400" style="background-color:#1a1a2e">
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <p class="text-sm font-semibold text-white" data-admin-i18n="platform.language">Sprache</p>
+                  <select class="rounded-lg border border-white/10 px-3 py-1.5 text-sm text-white w-48 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400" style="background-color:#1a1a2e;color:#fff">
+                    <option selected>Deutsch</option>
+                    <option>English</option>
+                  </select>
+                </div>
+              </section>
+
+              <!-- Sicherheit -->
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-4">
+                <h3 class="text-xs uppercase tracking-wide text-gray-400 font-bold border-b border-white/10 pb-2" data-admin-i18n="platform.securityTitle">Sicherheit</h3>
+                <div class="flex items-center justify-between gap-4">
+                  <div><p class="text-sm font-semibold text-white" data-admin-i18n="platform.2fa">Zwei-Faktor-Authentifizierung</p><p class="text-xs text-gray-400" data-admin-i18n="platform.2faHint">FÃ¼r alle Nutzer verpflichtend</p></div>
+                  <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" checked class="sr-only peer"><div class="w-10 h-5 bg-gray-600 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-400 rounded-full peer peer-checked:bg-primary-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div></label>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <div><p class="text-sm font-semibold text-white">Single Sign-On (SSO)</p><p class="text-xs text-gray-400">SAML 2.0 / OIDC</p></div>
+                  <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" class="sr-only peer"><div class="w-10 h-5 bg-gray-600 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-400 rounded-full peer peer-checked:bg-primary-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div></label>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <div><p class="text-sm font-semibold text-white">Session-Timeout</p><p class="text-xs text-gray-400" data-admin-i18n="platform.sessionHint">Automatische Abmeldung</p></div>
+                  <select class="rounded-lg border border-white/10 px-3 py-1.5 text-sm text-white w-48 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400" style="background-color:#1a1a2e;color:#fff">
+                    <option>15 Minuten</option>
+                    <option selected>30 Minuten</option>
+                    <option>60 Minuten</option>
+                    <option>4 Stunden</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <div><p class="text-sm font-semibold text-white" data-admin-i18n="platform.passwordPolicy">Passwort-Richtlinie</p><p class="text-xs text-gray-400" data-admin-i18n="platform.passwordHint">Mindestanforderungen</p></div>
+                  <select class="rounded-lg border border-white/10 px-3 py-1.5 text-sm text-white w-48 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400" style="background-color:#1a1a2e;color:#fff">
+                    <option>Standard (8+ Zeichen)</option>
+                    <option selected>Stark (12+ Zeichen)</option>
+                    <option>Sehr stark (16+ Zeichen)</option>
+                  </select>
+                </div>
+              </section>
+
+              <!-- Benachrichtigungen -->
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-4">
+                <h3 class="text-xs uppercase tracking-wide text-gray-400 font-bold border-b border-white/10 pb-2" data-admin-i18n="platform.notificationsTitle">Benachrichtigungen</h3>
+                <div class="flex items-center justify-between gap-4">
+                  <p class="text-sm font-semibold text-white" data-admin-i18n="platform.notifRequests">Neue Anfragen per E-Mail</p>
+                  <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" checked class="sr-only peer"><div class="w-10 h-5 bg-gray-600 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-400 rounded-full peer peer-checked:bg-primary-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div></label>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <p class="text-sm font-semibold text-white" data-admin-i18n="platform.notifInactive">Inaktive Nutzer-Alerts</p>
+                  <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" checked class="sr-only peer"><div class="w-10 h-5 bg-gray-600 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-400 rounded-full peer peer-checked:bg-primary-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div></label>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <p class="text-sm font-semibold text-white" data-admin-i18n="platform.notifCompletion">Kurs-Abschluss Benachrichtigung</p>
+                  <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" class="sr-only peer"><div class="w-10 h-5 bg-gray-600 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-400 rounded-full peer peer-checked:bg-primary-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div></label>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <p class="text-sm font-semibold text-white" data-admin-i18n="platform.notifWeekly">WÃ¶chentlicher Report</p>
+                  <label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" checked class="sr-only peer"><div class="w-10 h-5 bg-gray-600 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-400 rounded-full peer peer-checked:bg-primary-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div></label>
+                </div>
+              </section>
+
+            </div>
+
+            <!-- Right column (2/5) -->
+            <div class="lg:col-span-2 space-y-4">
+
+              <!-- Plan & Limits -->
+              <section class="auth-mockup-panel rounded-2xl space-component-panel space-y-3">
+                <h3 class="text-xs uppercase tracking-wide text-gray-400 font-bold border-b border-white/10 pb-2">Plan & Limits</h3>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-white" data-admin-i18n="platform.currentPlan">Aktueller Plan</p>
+                  <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-500/20 text-primary-300 border border-primary-500/30">Business</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-white" data-admin-i18n="platform.userLimit">Nutzer-Limit</p>
+                  <p class="text-sm text-gray-300" data-admin-platform-user-limit>5 / 25</p>
+                </div>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-white" data-admin-i18n="platform.courseLimit">Kurse</p>
+                  <p class="text-sm text-gray-300" data-admin-i18n="platform.courseLimitValue">4 / unbegrenzt</p>
+                </div>
+                <button type="button" class="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm font-semibold text-gray-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400" data-admin-i18n="platform.upgradePlan">Plan upgraden</button>
+              </section>
+
+              <!-- Gefahrenzone -->
+              <section class="rounded-2xl border border-red-500/25 bg-red-500/5 p-5 space-y-3">
+                <h3 class="text-xs uppercase tracking-wide text-red-400 font-bold" data-admin-i18n="platform.dangerTitle">Gefahrenzone</h3>
+                <p class="text-sm text-red-200/80" data-admin-i18n="platform.dangerText">Diese Aktionen sind unwiderruflich. Alle Daten werden dauerhaft gelÃ¶scht.</p>
+                <button type="button" data-admin-i18n="platform.deleteOrg" class="w-full auth-mockup-btn-admin-danger font-bold">Organisation lÃ¶schen</button>
+              </section>
+
+            </div>
+          </div>
+
+          </section>
+
+          <!-- Detail view container (replaces overlay modals) -->
+          <div data-admin-detail-view class="hidden space-y-4"></div>
+
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- @component:footer-standard -->
+
+  <script src="src/js/main.js"></script>
+  <script src="src/js/profile-mockup.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../">
+  <meta name="description" content="SnappinQuiz Kursbibliothek - Interaktive Cybersecurity Kurse für Teams und Einzelpersonen.">
+  <title>SnappinQuiz - Kurse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <script src="src/js/tailwind-font-size-tokens.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {50:'#faf5ff',100:'#f3e8ff',200:'#e9d5ff',300:'#d8b4fe',400:'#c084fc',500:'#a855f7',600:'#9333ea',700:'#7e22ce',800:'#6b21a8',900:'#581c87'},
+            accent: {50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899'},
+            cyber: {dark:'#0a0a0f',darker:'#050508',purple:'#aa96d2',pink:'#fcd3eb',green:'#00ff88',blue:'#00d4ff'}
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          },
+          fontSize: window.SNAPPINQUIZ_FONT_SIZE_TOKENS,
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #050508;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+    }
+    .light, [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .light .bg-cyber-dark, [data-theme="light"] .bg-cyber-dark { background-color: #ffffff; }
+    .light .bg-cyber-darker, [data-theme="light"] .bg-cyber-darker { background-color: #f9fafb; }
+    .light .bg-white\/5, [data-theme="light"] .bg-white\/5 { background-color: rgba(0,0,0,0.03); }
+    .light .border-white\/10, [data-theme="light"] .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+    .light .text-white, [data-theme="light"] .text-white { color: var(--text-primary); }
+    .light .text-gray-300, [data-theme="light"] .text-gray-300 { color: var(--text-secondary); }
+    .light .text-gray-400, [data-theme="light"] .text-gray-400 { color: var(--text-secondary); }
+    .light .nav-blur, [data-theme="light"] .nav-blur { background-color: rgba(255,255,255,0.9); }
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .scanline {
+      background: linear-gradient(transparent 0%, rgba(168,85,247,0.03) 50%, transparent 100%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(168,85,247,0.2); }
+    .btn-pixel { transition: all 0.2s ease; }
+    .btn-pixel:hover { transform: translate(-2px, -2px); }
+    .btn-pixel:active { transform: translate(0, 0); }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-link-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 120px;
+      white-space: nowrap;
+    }
+    .nav-login-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 64px;
+      white-space: nowrap;
+    }
+    .nav-lang-fixed {
+      width: 72px;
+      justify-content: center;
+    }
+  </style>
+  <link rel="stylesheet" href="src/css/spacing.css">
+  <link rel="stylesheet" href="src/css/content-library.css">
+</head>
+
+<body class="bg-cyber-dark text-white font-sans antialiased">
+  <div class="fixed inset-0 scanline z-50 pointer-events-none"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 nav-blur bg-cyber-dark/80 border-b border-primary-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
+            <span class="font-pixel text-xs text-white">SQ</span>
+          </div>
+          <span class="font-pixel text-xs sm:text-sm text-white group-hover:text-primary-400 transition-colors">SnappinQuiz</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="courses/" class="nav-link-fixed text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.courses">Kurse</a>
+          <a href="business/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.business">Business</a>
+          <a href="app/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.app">SnappinQuiz App</a>
+          <a href="blog/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.blog">Blog</a>
+        </div>
+
+                <!-- @component:profile-menu -->
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-300 hover:text-white" aria-label="Open mobile menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-primary-500/20" style="background-color: var(--bg-secondary);">
+      <div class="px-4 py-4 space-y-3">
+        <a href="courses/" class="block text-primary-400 py-2" data-i18n="nav.courses">Kurse</a>
+        <a href="business/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.business">Business</a>
+        <a href="app/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.app">SnappinQuiz App</a>
+        <a href="blog/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.blog">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="content-library-page">
+    <!-- @component:page-heading-section -->
+
+    <section class="relative content-library-filter-band mb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- @component:tag-bar-courses -->
+      </div>
+    </section>
+
+    <section class="relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="courses-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
+          <article data-course-category="security" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-it-security" class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/30 to-accent-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">IT-Sicherheit</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>8 Lektionen</span><span aria-hidden="true">|</span><span>45 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 group-focus-within:text-primary-400 group-active:text-primary-400 transition-colors"><a href="courses/it-sicherheit-grundlagen/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">IT-Sicherheit Grundlagen</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Der perfekte Einstieg in die Welt der Cybersecurity.</p>
+              <div class="content-library-entry-footer"><a href="courses/it-sicherheit-grundlagen/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="phishing" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-phishing-awareness" class="content-library-entry-media aspect-video bg-gradient-to-br from-accent-500/30 to-primary-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-accent-500/15 text-accent-300 border border-accent-500/30">Phishing</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>12 Lektionen</span><span aria-hidden="true">|</span><span>90 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-accent-400 group-focus-within:text-accent-400 group-active:text-accent-400 transition-colors"><a href="courses/phishing-awareness-pro/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">Phishing Awareness Pro</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Echte Beispiele, interaktive Übungen und simulierte Angriffe.</p>
+              <div class="content-library-entry-footer"><a href="courses/phishing-awareness-pro/" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-300 hover:text-accent-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="gdpr" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-dsgvo" class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/30 to-primary-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">DSGVO</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>6 Lektionen</span><span aria-hidden="true">|</span><span>60 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue group-focus-within:text-cyber-blue group-active:text-cyber-blue transition-colors"><a href="courses/dsgvo-compliance/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">DSGVO Compliance</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Praktische Datenschutz-Tipps für den Arbeitsalltag.</p>
+              <div class="content-library-entry-footer"><a href="courses/dsgvo-compliance/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="social" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-social-engineering" class="content-library-entry-media aspect-video bg-gradient-to-br from-yellow-500/30 to-accent-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">Social Engineering</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>10 Lektionen</span><span aria-hidden="true">|</span><span>75 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-yellow-300 group-focus-within:text-yellow-300 group-active:text-yellow-300 transition-colors"><a href="courses/social-engineering-abwehr/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Social Engineering Abwehr</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Psychologische Tricks erkennen und sicher reagieren.</p>
+              <div class="content-library-entry-footer"><a href="courses/social-engineering-abwehr/" class="inline-flex items-center gap-2 text-sm font-semibold text-yellow-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="homeoffice" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-home-office" class="content-library-entry-media aspect-video bg-gradient-to-br from-green-500/30 to-primary-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-green-500/15 text-green-300 border border-green-500/30">Home-Office</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>5 Lektionen</span><span aria-hidden="true">|</span><span>30 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-green-300 group-focus-within:text-green-300 group-active:text-green-300 transition-colors"><a href="courses/sicheres-home-office/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400">Sicheres Home-Office</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">VPN, WLAN-Sicherheit und Gerät-Schutz für verteilte Teams.</p>
+              <div class="content-library-entry-footer"><a href="courses/sicheres-home-office/" class="inline-flex items-center gap-2 text-sm font-semibold text-green-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="ai" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-ai-deepfakes" class="content-library-entry-media aspect-video bg-gradient-to-br from-purple-500/30 to-primary-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-purple-500/15 text-purple-300 border border-purple-500/30">KI & Deepfakes</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>8 Lektionen</span><span aria-hidden="true">|</span><span>55 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-purple-300 group-focus-within:text-purple-300 group-active:text-purple-300 transition-colors"><a href="courses/ki-betrug-und-deepfakes/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400">KI-Betrug und Deepfakes</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Voice Cloning und Deepfake-Muster frühzeitig erkennen.</p>
+              <div class="content-library-entry-footer"><a href="courses/ki-betrug-und-deepfakes/" class="inline-flex items-center gap-2 text-sm font-semibold text-purple-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="security" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/30 to-accent-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">IT-Sicherheit</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>7 Lektionen</span><span aria-hidden="true">|</span><span>25 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 transition-colors"><a href="courses/passwort-sicherheit/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Passwort-Sicherheit</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Starke Passwörter, Password-Manager und MFA im Arbeitsalltag.</p>
+              <div class="content-library-entry-footer"><a href="courses/passwort-sicherheit/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="homeoffice" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-amber-500/30 to-orange-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-amber-500/15 text-amber-300 border border-amber-500/30">Arbeitsplatz</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>8 Lektionen</span><span aria-hidden="true">|</span><span>30 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-amber-300 transition-colors"><a href="courses/mobile-device-security/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Mobile Device Security</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Sicherer Umgang mit Smartphones und Tablets im Unternehmenskontext.</p>
+              <div class="content-library-entry-footer"><a href="courses/mobile-device-security/" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="security" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/30 to-accent-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">IT-Sicherheit</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>9 Lektionen</span><span aria-hidden="true">|</span><span>35 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 transition-colors"><a href="courses/cloud-grundlagen/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Cloud-Grundlagen</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Grundlagen zu Cloud-Diensten, Zugriff und Shared Responsibility.</p>
+              <div class="content-library-entry-footer"><a href="courses/cloud-grundlagen/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="gdpr" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/30 to-primary-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Datenschutz</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>5 Lektionen</span><span aria-hidden="true">|</span><span>20 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue transition-colors"><a href="courses/e-mail-verschluesselung/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">E-Mail-Verschlüsselung</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">S/MIME, PGP und moderne Alternativen verständlich erklärt.</p>
+              <div class="content-library-entry-footer"><a href="courses/e-mail-verschluesselung/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="phishing" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-accent-500/30 to-pink-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-accent-500/15 text-accent-300 border border-accent-500/30">Awareness</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>6 Lektionen</span><span aria-hidden="true">|</span><span>20 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-accent-400 transition-colors"><a href="courses/social-media-awareness/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">Social Media Awareness</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Reputation, OSINT und Informationspreisgabe in sozialen Netzwerken.</p>
+              <div class="content-library-entry-footer"><a href="courses/social-media-awareness/" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-300 hover:text-accent-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="gdpr" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/30 to-primary-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Datenschutz</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>4 Lektionen</span><span aria-hidden="true">|</span><span>15 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue transition-colors"><a href="courses/secure-messaging/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Secure Messaging</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Ende-zu-Ende-verschlüsselte Kommunikation für Teams.</p>
+              <div class="content-library-entry-footer"><a href="courses/secure-messaging/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="security" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/30 to-rose-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">IT-Sicherheit</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>4 Lektionen</span><span aria-hidden="true">|</span><span>15 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 transition-colors"><a href="courses/usb-und-peripheriegeraete/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">USB & Peripheriegeräte</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Gefahren durch unbekannte USB-Geräte und Drop-Attacks.</p>
+              <div class="content-library-entry-footer"><a href="courses/usb-und-peripheriegeraete/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="homeoffice" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-amber-500/30 to-orange-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-amber-500/15 text-amber-300 border border-amber-500/30">Arbeitsplatz</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>6 Lektionen</span><span aria-hidden="true">|</span><span>25 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-amber-300 transition-colors"><a href="courses/reisesicherheit/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Reisesicherheit</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Sicheres Arbeiten unterwegs — Hotel-WLAN, Grenzkontrollen, Device Hygiene.</p>
+              <div class="content-library-entry-footer"><a href="courses/reisesicherheit/" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="security" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-red-500/30 to-primary-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">IT-Sicherheit</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>8 Lektionen</span><span aria-hidden="true">|</span><span>30 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 transition-colors"><a href="courses/ransomware-basics/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Ransomware Basics</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Ransomware erkennen, melden und Erstschritte bei einem Vorfall.</p>
+              <div class="content-library-entry-footer"><a href="courses/ransomware-basics/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="phishing" data-course-scope="global" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-accent-500/30 to-primary-500/30">
+              <div class="absolute top-4 left-4"><span class="content-library-entry-tag bg-accent-500/15 text-accent-300 border border-accent-500/30">Awareness</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>5 Lektionen</span><span aria-hidden="true">|</span><span>20 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-accent-400 transition-colors"><a href="courses/incident-reporting/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">Incident Reporting</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Wann, wie und an wen Sicherheitsvorfälle gemeldet werden.</p>
+              <div class="content-library-entry-footer"><a href="courses/incident-reporting/" class="inline-flex items-center gap-2 text-sm font-semibold text-accent-300 hover:text-accent-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-primary-500/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Organisation</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>9 Lektionen</span><span aria-hidden="true">|</span><span>40 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-indigo-300 transition-colors"><a href="courses/acme-notfallplan/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">ACME Notfallplan</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Interner ACME Notfallplan und Eskalationsprozesse.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-notfallplan/" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-cyber-blue/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Datenschutz</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>7 Lektionen</span><span aria-hidden="true">|</span><span>30 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue transition-colors"><a href="courses/acme-datenschutz-richtlinie/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">ACME Datenschutz-Richtlinie</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Verbindliche ACME-Datenschutzrichtlinien und Verantwortlichkeiten.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-datenschutz-richtlinie/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-accent-500/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">IT-Sicherheit</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>12 Lektionen</span><span aria-hidden="true">|</span><span>60 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 transition-colors"><a href="courses/acme-secure-coding-standards/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">ACME Secure Coding Standards</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">ACME-interne Standards für sichere Entwicklung und Code-Review.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-secure-coding-standards/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-primary-500/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">IT-Sicherheit</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>6 Lektionen</span><span aria-hidden="true">|</span><span>25 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 transition-colors"><a href="courses/acme-access-control-policy/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">ACME Access Control Policy</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Zugriffsrichtlinie von ACME — Rollen, Freigaben, Re-Zertifizierung.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-access-control-policy/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-accent-500/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Organisation</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>5 Lektionen</span><span aria-hidden="true">|</span><span>20 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-indigo-300 transition-colors"><a href="courses/acme-lieferanten-onboarding/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">ACME Lieferanten-Onboarding</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Security-Checkliste für neue Lieferanten und Dritt-Integrationen.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-lieferanten-onboarding/" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-red-500/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">IT-Sicherheit</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>10 Lektionen</span><span aria-hidden="true">|</span><span>50 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 transition-colors"><a href="courses/acme-forensik-handbuch/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">ACME Forensik-Handbuch</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Forensische Erstmaßnahmen nach ACME-Standard.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-forensik-handbuch/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-cyber-blue/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">Datenschutz</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>8 Lektionen</span><span aria-hidden="true">|</span><span>35 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue transition-colors"><a href="courses/acme-cloud-compliance/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">ACME Cloud-Compliance</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Cloud-Compliance-Anforderungen für ACME-Workloads.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-cloud-compliance/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-primary-500/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">IT-Sicherheit</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>4 Lektionen</span><span aria-hidden="true">|</span><span>15 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 transition-colors"><a href="courses/acme-mfa-leitfaden/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">ACME MFA-Leitfaden</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">ACME-Vorgaben zur Mehrfaktor-Authentifizierung.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-mfa-leitfaden/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-amber-500/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-amber-500/15 text-amber-300 border border-amber-500/30">Arbeitsplatz</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>6 Lektionen</span><span aria-hidden="true">|</span><span>25 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-amber-300 transition-colors"><a href="courses/acme-physical-security/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">ACME Physical Security</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Zutrittskontrolle, Clean-Desk und Besuchermanagement bei ACME.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-physical-security/" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="organization" data-course-scope="organization" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div class="content-library-entry-media aspect-video bg-gradient-to-br from-indigo-500/30 to-rose-500/30">
+              <div class="absolute top-4 left-4 flex gap-2"><span class="content-library-entry-tag bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Organisation</span><span class="content-library-entry-tag bg-indigo-500/25 text-indigo-200 border border-indigo-500/40">Nur für Mitglieder</span></div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>5 Lektionen</span><span aria-hidden="true">|</span><span>20 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-indigo-300 transition-colors"><a href="courses/acme-krisen-kommunikation/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">ACME Krisen-Kommunikation</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Interne Kommunikation während eines Sicherheitsvorfalls.</p>
+              <div class="content-library-entry-footer"><a href="courses/acme-krisen-kommunikation/" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+          <article data-course-category="phishing" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-phishing-awareness" class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/30 to-accent-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">Incident Response</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>9 Lektionen</span><span aria-hidden="true">|</span><span>70 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 group-focus-within:text-primary-400 group-active:text-primary-400 transition-colors"><a href="courses/phishing-awareness-pro/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Incident Response Sprint</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Playbooks fuer die ersten 60 Minuten nach einem Sicherheitsvorfall.</p>
+              <div class="content-library-entry-footer"><a href="courses/phishing-awareness-pro/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="homeoffice" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-home-office" class="content-library-entry-media aspect-video bg-gradient-to-br from-green-500/30 to-cyber-blue/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-green-500/15 text-green-300 border border-green-500/30">Collaboration</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>7 Lektionen</span><span aria-hidden="true">|</span><span>50 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-green-300 group-focus-within:text-green-300 group-active:text-green-300 transition-colors"><a href="courses/sicheres-home-office/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400">Secure Collaboration Essentials</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Datei-Freigaben, Meeting-Sicherheit und Team-Chats ohne Datenlecks.</p>
+              <div class="content-library-entry-footer"><a href="courses/sicheres-home-office/" class="inline-flex items-center gap-2 text-sm font-semibold text-green-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="security" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-it-security" class="content-library-entry-media aspect-video bg-gradient-to-br from-primary-500/30 to-cyber-blue/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-primary-500/15 text-primary-300 border border-primary-500/30">Zero Trust</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>11 Lektionen</span><span aria-hidden="true">|</span><span>80 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-primary-400 group-focus-within:text-primary-400 group-active:text-primary-400 transition-colors"><a href="courses/it-sicherheit-grundlagen/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Zero Trust Access Basics</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Identitaet, Geraete und Zugriffe mit klaren Policies und Kontrollen absichern.</p>
+              <div class="content-library-entry-footer"><a href="courses/it-sicherheit-grundlagen/" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-300 hover:text-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="gdpr" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-dsgvo" class="content-library-entry-media aspect-video bg-gradient-to-br from-cyber-blue/30 to-primary-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-cyber-blue/15 text-cyber-blue border border-cyber-blue/40">HR & Privacy</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>7 Lektionen</span><span aria-hidden="true">|</span><span>55 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-cyber-blue group-focus-within:text-cyber-blue group-active:text-cyber-blue transition-colors"><a href="courses/dsgvo-compliance/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Data Privacy for HR Teams</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Bewerber- und Mitarbeiterdaten DSGVO-konform verarbeiten und dokumentieren.</p>
+              <div class="content-library-entry-footer"><a href="courses/dsgvo-compliance/" class="inline-flex items-center gap-2 text-sm font-semibold text-cyber-blue hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-blue">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="ai" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-ai-deepfakes" class="content-library-entry-media aspect-video bg-gradient-to-br from-purple-500/30 to-accent-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-purple-500/15 text-purple-300 border border-purple-500/30">Leadership</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>6 Lektionen</span><span aria-hidden="true">|</span><span>40 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-purple-300 group-focus-within:text-purple-300 group-active:text-purple-300 transition-colors"><a href="courses/ki-betrug-und-deepfakes/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400">Executive Deepfake Defense</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Entscheiderinnen und Entscheider gegen CEO-Fraud, Voice-Cloning und KI-Betrug absichern.</p>
+              <div class="content-library-entry-footer"><a href="courses/ki-betrug-und-deepfakes/" class="inline-flex items-center gap-2 text-sm font-semibold text-purple-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+
+          <article data-course-category="social" class="content-library-card card-hover rounded-2xl overflow-hidden group content-library-entry-card">
+            <div data-media-image="course-social-engineering" class="content-library-entry-media aspect-video bg-gradient-to-br from-yellow-500/30 to-primary-500/30">
+              <div class="absolute top-4 left-4">
+                <span class="content-library-entry-tag bg-yellow-500/15 text-yellow-300 border border-yellow-500/30">Awareness</span>
+              </div>
+            </div>
+            <div class="content-library-entry-content">
+              <div class="content-library-entry-meta text-sm text-gray-400"><span>8 Lektionen</span><span aria-hidden="true">|</span><span>60 Min</span></div>
+              <h3 class="content-library-entry-title text-xl font-semibold text-white group-hover:text-yellow-300 group-focus-within:text-yellow-300 group-active:text-yellow-300 transition-colors"><a href="courses/social-engineering-abwehr/" class="inline-flex focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Human Firewall Bootcamp</a></h3>
+              <p class="content-library-entry-description text-sm text-gray-400">Alltagstaugliche Routinen gegen Manipulation, Druck und Identitaetstricks.</p>
+              <div class="content-library-entry-footer"><a href="courses/social-engineering-abwehr/" class="inline-flex items-center gap-2 text-sm font-semibold text-yellow-300 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">Kurs starten <span aria-hidden="true">-></span></a></div>
+            </div>
+          </article>
+        </div>
+        <p data-course-load-status-sr class="mt-4 text-sm text-gray-400 text-center" role="status" aria-live="polite"></p>
+        <div data-course-load-sentinel class="h-px w-full" aria-hidden="true"></div>
+        <div class="mt-6 flex justify-center">
+          <button type="button" data-course-load-more class="content-library-filter-pill px-6 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400">Weitere Kurse laden</button>
+        </div>
+        <div data-course-empty-state hidden class="content-library-card content-library-empty-state rounded-2xl p-8 text-center text-base font-medium text-gray-300" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="relative content-library-surface-section content-library-surface-section-seamless space-section-lg py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="bg-gradient-to-br from-primary-500/10 to-accent-500/10 border border-primary-500/20 rounded-3xl p-8 md:p-12">
+          <span class="font-pixel text-sm text-primary-400 mb-4 block space-overline">FÜR UNTERNEHMEN</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4 space-title">Individuelle Schulungsprogramme</h2>
+          <p class="text-gray-400 mb-8 space-lead max-w-xl mx-auto">
+            Maßgeschneiderte Lernpfade für Teams inklusive Reporting und Rollout-Begleitung.
+          </p>
+          <a href="business/" class="inline-flex items-center gap-2 bg-gradient-to-r from-primary-500 to-accent-500 text-white px-8 py-4 rounded-xl font-semibold hover:opacity-90 transition-opacity">
+            Demo anfordern
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @component:footer-standard -->
+
+  <script src="src/js/main.js"></script>
+</body>
+</html>
+
+

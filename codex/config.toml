@@ -1,0 +1,33 @@
+# .codex/config.toml
+
+[agents.implementer]
+description = "Implements changes, updates code and minimal tests. Can edit files."
+config_file = "roles/implementer.toml"
+
+[agents.frontender]
+description = "Implements UI/UX changes with accessibility in mind and minimal UI tests. Can edit files."
+config_file = "roles/frontender.toml"
+
+[agents.reviewer]
+description = "Reviews diffs only. Must not edit files; only provide findings."
+config_file = "roles/reviewer.toml"
+
+[agents.tester]
+description = "Runs tests/lint, reproduces issues, adds/adjusts tests as needed."
+config_file = "roles/tester.toml"
+
+[agents.security]
+description = "Threat-models changes and flags security/privacy issues. Read-only."
+config_file = "roles/security.toml"
+
+[agents.graphic_designer]
+description = "UI/visual design review (hierarchy, spacing, states, accessibility). Read-only."
+config_file = "roles/graphic_designer.toml"
+
+[agents.device_specialist]
+description = "Cross-device/responsive review and test matrix (touch, breakpoints, iOS Safari quirks). Read-only."
+config_file = "roles/device_specialist.toml"
+
+[agents.devils_advocate]
+description = "Adversarial review: enumerates failure modes, edge cases, and test recommendations. Read-only."
+config_file = "roles/devils_advocate.toml"

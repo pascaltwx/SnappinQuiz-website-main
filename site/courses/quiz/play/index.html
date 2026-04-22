@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth dark overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../../../">
+  <meta name="description" content="SnappinQuiz Kursbibliothek - Interaktive Cybersecurity Kurse für Teams und Einzelpersonen.">
+  <title>SnappinQuiz - Quiz</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <script src="src/js/tailwind-font-size-tokens.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {50:'#faf5ff',100:'#f3e8ff',200:'#e9d5ff',300:'#d8b4fe',400:'#c084fc',500:'#a855f7',600:'#9333ea',700:'#7e22ce',800:'#6b21a8',900:'#581c87'},
+            accent: {50:'#fdf2f8',100:'#fce7f3',200:'#fbcfe8',300:'#f9a8d4',400:'#f472b6',500:'#ec4899'},
+            cyber: {dark:'#0a0a0f',darker:'#050508',purple:'#aa96d2',pink:'#fcd3eb',green:'#00ff88',blue:'#00d4ff'}
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          },
+          fontSize: window.SNAPPINQUIZ_FONT_SIZE_TOKENS,
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #050508;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+    }
+    .light, [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f9fafb;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .light .bg-cyber-dark, [data-theme="light"] .bg-cyber-dark { background-color: #ffffff; }
+    .light .bg-cyber-darker, [data-theme="light"] .bg-cyber-darker { background-color: #f9fafb; }
+    .light .bg-white\/5, [data-theme="light"] .bg-white\/5 { background-color: rgba(0,0,0,0.03); }
+    .light .border-white\/10, [data-theme="light"] .border-white\/10 { border-color: rgba(0,0,0,0.1); }
+    .light .text-white, [data-theme="light"] .text-white { color: var(--text-primary); }
+    .light .text-gray-300, [data-theme="light"] .text-gray-300 { color: var(--text-secondary); }
+    .light .text-gray-400, [data-theme="light"] .text-gray-400 { color: var(--text-secondary); }
+    .light .nav-blur, [data-theme="light"] .nav-blur { background-color: rgba(255,255,255,0.9); }
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .scanline {
+      background: linear-gradient(transparent 0%, rgba(168,85,247,0.03) 50%, transparent 100%);
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding-top: env(safe-area-inset-top, 0px); }
+    .nav-link-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 120px;
+      white-space: nowrap;
+    }
+    .nav-login-fixed {
+      display: inline-flex;
+      justify-content: center;
+      width: 64px;
+      white-space: nowrap;
+    }
+    .nav-lang-fixed {
+      width: 72px;
+      justify-content: center;
+    }
+  </style>
+  <link rel="stylesheet" href="src/css/spacing.css">
+  <link rel="stylesheet" href="src/css/content-library.css">
+</head>
+
+<body class="bg-cyber-dark text-white font-sans antialiased">
+  <div class="fixed inset-0 scanline z-50 pointer-events-none"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-40 nav-blur bg-cyber-dark/80 border-b border-primary-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
+            <span class="font-pixel text-xs text-white">SQ</span>
+          </div>
+          <span class="font-pixel text-xs sm:text-sm text-white group-hover:text-primary-400 transition-colors">SnappinQuiz</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="courses/" class="nav-link-fixed text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.courses">Kurse</a>
+          <a href="business/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.business">Business</a>
+          <a href="app/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.app">SnappinQuiz App</a>
+          <a href="blog/" class="nav-link-fixed text-gray-300 hover:text-primary-400 transition-colors text-sm font-medium" data-i18n="nav.blog">Blog</a>
+        </div>
+
+                <!-- @component:profile-menu -->
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-300 hover:text-white" aria-label="Open mobile menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-primary-500/20" style="background-color: var(--bg-secondary);">
+      <div class="px-4 py-4 space-y-3">
+        <a href="courses/" class="block text-primary-400 py-2" data-i18n="nav.courses">Kurse</a>
+        <a href="business/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.business">Business</a>
+        <a href="app/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.app">SnappinQuiz App</a>
+        <a href="blog/" class="block text-gray-300 hover:text-primary-400 py-2" data-i18n="nav.blog">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main data-course-quiz-play-page class="content-library-page">
+    <!-- @component:page-heading-section -->
+
+    <section class="relative space-section-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <article class="content-library-card rounded-3xl p-6">
+          <a data-course-quiz-play-back-link href="courses/quiz/" class="sr-only" hidden aria-hidden="true" tabindex="-1">Quiz verlassen</a>
+
+          <section data-course-quiz-gamification-panel class="relative mb-6 -mx-6 -mt-6 overflow-hidden rounded-t-[calc(1.5rem-1px)] rounded-b-none border-0 bg-gradient-to-br from-primary-500/20 via-white/5 to-accent-500/15 p-4 shadow-[0_18px_36px_rgba(168,85,247,0.16)] sm:p-5">
+            <div class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-accent-500/20 blur-2xl"></div>
+            <div class="pointer-events-none absolute -left-10 -bottom-10 h-28 w-28 rounded-full bg-primary-500/20 blur-2xl"></div>
+            <div data-course-quiz-status-panel class="mb-3 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-300">
+              <div class="flex items-center gap-3">
+                <p data-course-quiz-play-progress class="text-sm font-semibold leading-none text-primary-200">Frage -- von --</p>
+                <p data-course-quiz-milestone-chip class="inline-flex items-center gap-2 rounded-full border border-accent-400/45 bg-accent-500/15 px-3 py-1 font-semibold tracking-wide text-accent-200">
+                  <span data-course-quiz-milestone-text class="break-words">Dranbleiben</span>
+                </p>
+              </div>
+              <p class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-primary-300" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="image-rendering:pixelated"><rect x="5" y="0" width="6" height="2"/><rect x="7" y="2" width="2" height="2"/><rect x="3" y="3" width="2" height="2"/><rect x="11" y="3" width="2" height="2"/><rect x="1" y="5" width="2" height="6"/><rect x="13" y="5" width="2" height="6"/><rect x="3" y="11" width="2" height="2"/><rect x="11" y="11" width="2" height="2"/><rect x="5" y="13" width="6" height="2"/><rect x="7" y="5" width="2" height="4"/><rect x="7" y="7" width="4" height="2"/></svg>
+                <span data-course-quiz-play-timer class="font-pixel text-xs text-primary-300">00:00</span>
+              </p>
+            </div>
+            <div
+              data-course-quiz-play-progress-bar
+              class="relative h-3 w-full rounded-full bg-white/10 ring-1 ring-white/15"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span
+                data-course-quiz-play-progress-bar-fill
+                class="block h-full w-0 rounded-full bg-gradient-to-r from-primary-700 via-primary-500 to-primary-300 shadow-[0_0_16px_rgba(168,85,247,0.45)] transition-[width,background] duration-500 ease-out motion-reduce:transition-none"
+                data-progress-hydrated="false"
+                style="width: 0%;"
+              ></span>
+              <span
+                data-course-quiz-play-pass-marker
+                class="absolute top-0 h-full w-0.5 bg-cyber-green opacity-80"
+                style="left: 0%;"
+                aria-hidden="true"
+              ></span>
+            </div>
+            <nav data-course-quiz-question-tabs-nav class="mt-4" aria-label="Fragenübersicht">
+              <ul data-course-quiz-question-tabs class="m-0 flex list-none gap-1 p-0 sm:gap-2"></ul>
+            </nav>
+          </section>
+
+          <h2 data-course-quiz-question-title class="mb-4 text-2xl font-bold text-white">Frage 1</h2>
+          <fieldset data-course-quiz-answer-fieldset class="space-y-4 m-0 border-0 p-0">
+            <legend class="sr-only">Antwortmöglichkeiten</legend>
+            <p id="course-quiz-question-hint" data-course-quiz-question-hint class="text-sm text-gray-400">Eine Antwort auswählen.</p>
+            <div data-course-quiz-answer-options class="space-y-3" role="group" aria-describedby="course-quiz-question-hint"></div>
+          </fieldset>
+          <div data-course-quiz-answer-divider class="mt-6 border-t border-white/10"></div>
+          <div class="mt-6 grid grid-cols-2 items-center gap-3">
+            <a
+              data-course-quiz-prev-question-link
+              class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-center text-xs font-semibold leading-tight text-white transition-colors motion-reduce:transition-none hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 sm:px-5 sm:text-sm"
+            >Vorherige Frage</a>
+            <button
+              data-course-quiz-result-button
+              type="button"
+              disabled
+              aria-disabled="true"
+              class="hidden inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-3 py-3 text-center text-xs font-semibold leading-tight text-white opacity-80 transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 sm:px-5 sm:text-sm"
+            >Ergebnis ansehen</button>
+            <a
+              data-course-quiz-next-question-link
+              class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-primary-400/50 bg-gradient-to-r from-primary-500 to-accent-500 px-3 py-3 text-center text-xs font-semibold leading-tight text-white transition-all motion-reduce:transition-none hover:from-primary-400 hover:to-accent-400 hover:shadow-[0_16px_30px_rgba(168,85,247,0.35)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 sm:px-5 sm:text-sm"
+            >Nächste Frage</a>
+          </div>
+          <p id="course-quiz-play-status" data-course-quiz-play-status class="sr-only" aria-live="polite" aria-atomic="true">Antworten werden am Ende ausgewertet</p>
+        </article>
+        <noscript>
+          <p class="mt-4 text-sm text-gray-300">Bitte JavaScript aktivieren, um das Quiz zu starten.</p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+  <!-- @component:footer-standard -->
+
+  <script src="src/js/main.js"></script>
+  <script src="src/js/course-chapters.js"></script>
+</body>
+</html>
+
